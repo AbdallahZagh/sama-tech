@@ -1,0 +1,429 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { 
+    Building2, GraduationCap, Sprout, HeartPulse, Droplet, 
+    BellRing, Smartphone, LayoutDashboard, Zap, 
+    Wind, Thermometer, Cloud, Database, Wifi, Server, ChevronRight, 
+    Leaf,
+    Bell,
+    Globe,
+    Activity
+} from 'lucide-react';
+
+const MAIN_TABS = [
+    { id: 'smart-building', label: 'Smart building', icon: <Building2 size={16} /> },
+    { id: 'education', label: 'Education', icon: <GraduationCap size={16} /> },
+    { id: 'agriculture', label: 'Agriculture', icon: <Sprout size={16} /> },
+    { id: 'healthcare', label: 'Healthcare', icon: <HeartPulse size={16} /> },
+    { id: 'oil-gas', label: 'Oil & Gas', icon: <Droplet size={16} /> },
+];
+
+const FIT_TABS = [
+    "Pressure Sensor", 
+    "IAQ Indoor Air Quality", 
+    "Real-time IAQ & environmental monitoring"
+];
+
+const ARCHITECTURE_STEPS = [
+    { label: "Smart Meter/ Sensor", icon: <Wind size={24} /> },
+    { label: "Local Protocol or Wireless", icon: <Wifi size={24} /> },
+    { label: "Edge Gateway", icon: <Server size={24} /> },
+    { label: "Secure Cloud", icon: <Cloud size={24} /> },
+    { label: "Rules & Storage", icon: <Database size={24} /> },
+    { label: "Web Dashboard + Mobile App", icon: <Smartphone size={24} /> }
+];
+
+export default function IotSolution() {
+  const [activeTab, setActiveTab] = useState('smart-building');
+  const [activeFitTab, setActiveFitTab] = useState("Real-time IAQ & environmental monitoring");
+
+  return (
+    <section className="bg-linear-180 from-[#FEFEFF] to-25% to-[#EFF4FF] min-h-screen py-16 overflow-hidden font-roboto text-[#0A3645]">
+        
+        {/* =========================================
+            HEADER & MAIN TABS
+        ========================================= */}
+        <div className="mx-auto px-6 lg:px-40 mb-16 text-center">
+            
+        <div className="flex justify-center items-center gap-2 text-[#0A3645]">
+                {/* <Box size={16} className="text-[#1C9CBD]" /> */}
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<path d="M13.92 8C13.44 5.16 10.97 3 8 3C4.69 3 2 5.69 2 9C2 11.97 4.16 14.44 7 14.92V21H9V14.91C9 13.93 8.29 13.11 7.33 12.94C6.60634 12.8176 5.93033 12.4984 5.37601 12.0173C4.82169 11.5363 4.41044 10.912 4.18731 10.2128C3.96418 9.5136 3.93777 8.76648 4.11098 8.05327C4.28419 7.34006 4.65033 6.68827 5.1693 6.1693C5.68827 5.65033 6.34006 5.28419 7.05327 5.11098C7.76648 4.93777 8.5136 4.96418 9.21279 5.18731C9.91199 5.41044 10.5363 5.82169 11.0173 6.37601C11.4984 6.93033 11.8176 7.60634 11.94 8.33C12.11 9.29 12.93 10 13.91 10H18.17L16.58 11.59L18 13L22 9L18 5L16.59 6.41L18.17 8H13.92Z" fill="#1C9CBD"/>
+</svg>
+                <span>Our Products</span>
+            </div>
+            <h2 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-5">
+                Smart Building Products
+            </h2>
+
+            {/* Main Tabs Container */}
+            <div className="inline-flex flex-wrap justify-center items-center gap-14 bg-white rounded-[16px] shadow-sm p-1.5 mb-10 border border-[#D9D9D9]">
+                {MAIN_TABS.map((tab) => (
+                    <button
+                        key={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`flex items-center gap-2 px-6 py-2.5 rounded-[10px] text-sm font-medium transition-all ${
+                            activeTab === tab.id 
+                            ? 'bg-linear-90 from-[#1986AB] to-[#7DDDFE] text-white shadow-md' 
+                            : 'text-[#0A3746] hover:text-[#50717D]'
+                        }`}
+                    >
+                        {tab.icon}
+                        {tab.label}
+                    </button>
+                ))}
+            </div>
+
+            {/* Sub-header Content */}
+            <div className="mx-auto">
+                <h2 className="text-3xl font-semibold text-[#0A3645] font-lato mb-4">Intelligent Building Management</h2>
+                <p className="text-[#50717D] mb-6">
+                    Transform your facilities into smart, sustainable environments that optimize energy consumption, reduce operational costs, and enhance occupant comfort through real-time IoT monitoring and automation.
+                </p>
+                <div className="flex items-center justify-center flex-col gap-6 text-sm font-bold text-[#135369]">
+                    <div className="flex items-center gap-2">
+                        <Leaf size={24} className='bg-[#1C9CBD]/10 p-1 rounded-xs text-[#1C9CBD]'/> Up to 40% energy reduction
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Zap size={24} className='bg-[#1C9CBD]/10 p-1 rounded-xs text-[#1C9CBD]' /> Real-time consumption tracking
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        {/* =========================================
+            SECTION 1: SMART BUILDINGS SOLUTION
+        ========================================= */}
+        <div className=" mx-auto px-6 lg:px-40 mb-24 relative">
+            
+            {/* Background Decorative Rings */}
+            {/* <div className="absolute top-0 left-[-20%] w-[800px] h-[800px] rounded-full border-[1px] border-slate-200 pointer-events-none z-0 opacity-50"></div>
+            <div className="absolute top-[10%] left-[-10%] w-[600px] h-[600px] rounded-full border-[1px] border-slate-200 pointer-events-none z-0 opacity-50"></div> */}
+
+            <div className="relative z-10">
+                <div className="mb-8">
+                <div className="flex  gap-2 text-[#0A3645]">
+                {/* <Box size={16} className="text-[#1C9CBD]" /> */}
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<path d="M13.92 8C13.44 5.16 10.97 3 8 3C4.69 3 2 5.69 2 9C2 11.97 4.16 14.44 7 14.92V21H9V14.91C9 13.93 8.29 13.11 7.33 12.94C6.60634 12.8176 5.93033 12.4984 5.37601 12.0173C4.82169 11.5363 4.41044 10.912 4.18731 10.2128C3.96418 9.5136 3.93777 8.76648 4.11098 8.05327C4.28419 7.34006 4.65033 6.68827 5.1693 6.1693C5.68827 5.65033 6.34006 5.28419 7.05327 5.11098C7.76648 4.93777 8.5136 4.96418 9.21279 5.18731C9.91199 5.41044 10.5363 5.82169 11.0173 6.37601C11.4984 6.93033 11.8176 7.60634 11.94 8.33C12.11 9.29 12.93 10 13.91 10H18.17L16.58 11.59L18 13L22 9L18 5L16.59 6.41L18.17 8H13.92Z" fill="#1C9CBD"/>
+</svg>
+                <span>Field</span>
+            </div>
+            <h3 className="text-3xl md:text-5xl  pb-2 font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-5">
+                Smart Building Products
+            </h3>
+                </div>
+
+                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                    
+                    {/* Left: 3D Building Image — blurred everywhere, sharp inside circle */}
+                    <div className="lg:w-3/5 relative">
+                        <div className="w-full aspect-square relative ">
+                            {/* 1. Blurred image (full area) */}
+                            <Image
+                                src="/iot-imgs/solution-img.png"
+                                alt=""
+                                fill
+                                className="object-contain p-4 blur-xs scale-110"
+                                aria-hidden
+                            />
+                            {/* 2. Sharp image — visible only inside circles via mask (supports multiple circles) */}
+                            <div
+                                className="absolute inset-0"
+                                style={{
+                                    maskImage: 'radial-gradient(circle, black 55%, transparent 55%), radial-gradient(circle, black 55%, transparent 55%)',
+                                    maskSize: '14rem 14rem, 14rem 14rem',
+                                    maskRepeat: 'no-repeat, no-repeat',
+                                    maskPosition: '21.5rem 16rem, 89.2% 70%',
+                                    maskComposite: 'add',
+                                    WebkitMaskImage: 'radial-gradient(circle, black 55%, transparent 55%), radial-gradient(circle, black 55%, transparent 55%)',
+                                    WebkitMaskSize: '14rem 14rem, 14rem 14rem',
+                                    WebkitMaskRepeat: 'no-repeat, no-repeat',
+                                    WebkitMaskPosition: '21.5rem 16rem, 89.2% 70%',
+                                    WebkitMaskComposite: 'source-over',
+                                }}
+                            >
+                                <Image
+                                    src="/iot-imgs/solution-img.png"
+                                    alt="Smart Building"
+                                    fill
+                                    className="object-contain p-4"
+                                />
+                            </div>
+                                <div className='absolute z-50 top-[35%] -right-14 -rotate-6 w-96 border-t-2 border-dashed border-black'></div>
+                                <div className='absolute z-50 top-[43%] -right-24 -rotate-45 w-64 border-t-2 border-dashed border-black'></div>
+
+                        </div>
+                        {/* 3. Gradient rings on top — first circle */}
+                        <div
+                            className="absolute z-10 w-56 h-56 top-64 left-86 rounded-full bg-linear-180 from-[#EFF4FF] to-[#3E78B2] pointer-events-none"
+                            style={{
+                                mask: 'radial-gradient(circle, transparent 55%, black 55%)',
+                                WebkitMask: 'radial-gradient(circle, transparent 55%, black 55%)',
+                            }}
+                        />
+                        {/* Second circle — same size & style, different position (e.g. center-lower) */}
+                        <div
+                            className="absolute z-10 w-56 h-56 -right-10 top-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-180 from-[#EFF4FF] to-[#3E78B2] pointer-events-none"
+                            style={{
+                                mask: 'radial-gradient(circle, transparent 55%, black 55%)',
+                                WebkitMask: 'radial-gradient(circle, transparent 55%, black 55%)',
+                            }}
+                        />
+                    </div>
+
+                    {/* Right: Features List */}
+                    <div className="lg:w-2/5">
+                        <div className="flex items-center gap-3 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<path d="M13.92 8C13.44 5.16 10.97 3 8 3C4.69 3 2 5.69 2 9C2 11.97 4.16 14.44 7 14.92V21H9V14.91C9 13.93 8.29 13.11 7.33 12.94C6.60634 12.8176 5.93033 12.4984 5.37601 12.0173C4.82169 11.5363 4.41044 10.912 4.18731 10.2128C3.96418 9.5136 3.93777 8.76648 4.11098 8.05327C4.28419 7.34006 4.65033 6.68827 5.1693 6.1693C5.68827 5.65033 6.34006 5.28419 7.05327 5.11098C7.76648 4.93777 8.5136 4.96418 9.21279 5.18731C9.91199 5.41044 10.5363 5.82169 11.0173 6.37601C11.4984 6.93033 11.8176 7.60634 11.94 8.33C12.11 9.29 12.93 10 13.91 10H18.17L16.58 11.59L18 13L22 9L18 5L16.59 6.41L18.17 8H13.92Z" fill="#1C9CBD"/>
+</svg>
+                            <h4 className="text-3xl font-semibold font-lato">Smart Notifications Anywhere, Anytime</h4>
+                        </div>
+                        <p className="text-lg text-[#115E78] mb-8">
+                            Receive instant alerts and take immediate action from any device. Open notifications directly into the app for seamless monitoring and control of your smart building systems.
+                        </p>
+
+                        <div className="space-y-6">
+                            {/* Feature 1 */}
+                            <div className="flex gap-4">
+                                <div className="w-12 h-12 rounded-[14px] bg-[#1C9CBD]/20 text-[#1C9CBD] flex items-center justify-center shrink-0">
+                                    <Bell size={24} />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-lg leading-7 mb-1">Real-Time Alerts</h5>
+                                    <p className="text-sm text-[#4A5565] leading-6">Instant notifications for critical events and system updates across all your devices.</p>
+                                </div>
+                            </div>
+                            {/* Feature 2 */}
+                            <div className="flex gap-4">
+                                <div className="w-12 h-12 rounded-[14px] bg-[#1C9CBD]/20 text-[#1C9CBD] flex items-center justify-center shrink-0">
+                                    <Smartphone size={24} />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-lg leading-7 mb-1">Mobile Ready</h5>
+                                    <p className="text-sm text-[#4A5565] leading-6">Native mobile experience with push notifications that you can act on immediately.</p>
+                                </div>
+                            </div>
+                            {/* Feature 3 */}
+                            <div className="flex gap-4">
+                                <div className="w-12 h-12 rounded-[14px] bg-[#1C9CBD]/20 text-[#1C9CBD] flex items-center justify-center shrink-0">
+                                    <Globe size={24} />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-lg leading-7 mb-1">Web Dashboard</h5>
+                                    <p className="text-sm text-[#4A5565] leading-6">Access and manage all notifications from any web browser with full functionality.</p>
+                                </div>
+                            </div>
+                            {/* Feature 4 */}
+                            <div className="flex gap-4">
+                                <div className="w-12 h-12 rounded-[14px] bg-[#1C9CBD]/20 text-[#1C9CBD] flex items-center justify-center shrink-0">
+                                    <Zap size={24} />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-lg leading-7 mb-1">Quick Actions</h5>
+                                    <p className="text-sm text-[#4A5565] leading-6">Take action directly from notifications without opening the full application.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        {/* =========================================
+            SECTION 2: WHERE OUR PRODUCT FIT
+        ========================================= */}
+        <div className="mx-auto px-6 lg:px-40 mb-24 relative z-20">
+            
+            
+        <h3 className="text-3xl md:text-5xl mx-auto text-center pb-2 font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-5">
+        Where Our Product fit
+            </h3>
+            {/* Product Fit Tabs */}
+            <div className="flex max-w-[90%] mx-auto flex-wrap justify-center gap-10 mb-16 border-b border-slate-300 pb-2">
+                {FIT_TABS.map((tab) => (
+                    <button 
+                        key={tab}
+                        onClick={() => setActiveFitTab(tab)}
+                        className={`text-[32px] font-semibold pb-2 transition-all relative ${
+                            activeFitTab === tab 
+                            ? 'text-[#0A3645]' 
+                            : 'text-[#60747A] hover:text-[#0A3645]/80'
+                        }`}
+                    >
+                        {tab}
+                        {activeFitTab === tab && (
+                            <div className="absolute bottom-[-10px] left-0 w-full h-[3px] bg-[#0A3645]"></div>
+                        )}
+                    </button>
+                ))}
+            </div>
+
+            {/* Layout: Floating Card on left, Image on right */}
+            <div className="relative flex flex-col lg:flex-row items-center justify-end w-full max-w-5xl mx-auto">
+                
+                {/* Product Card (Absolute on desktop, relative on mobile) */}
+                <div className="lg:absolute lg:-left-56 lg:top-24 lg:z-30 w-full lg:w-[600px] bg-white rounded-3xl shadow-xl p-8 mb-8 lg:mb-0 border border-slate-100">
+                    <div className="flex gap-6 mb-6">
+                        <div className="w-24 h-24 relative shrink-0">
+                             <Image src="/nav-imgs/sama-iaq.png" alt="Device" fill className="object-contain" />
+                        </div>
+                        <div className="flex flex-col justify-center">
+                            <h4 className="font-bold text-[20px] font-lato text-[#0A3645] mb-1">Sama-AirGuard Pro</h4>
+                            <p className="text-sm text-[#0A3645] mb-2">Smart Multi-Gas & Indoor Air Quality Monitoring Station</p>
+                            <div className="inline-flex items-center gap-1.5 font-semibold text-[#0A3645] mb-3">
+                                {/* <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span> */}
+                                <Activity size={18} color='#00C950'/>
+                                Live Monitoring
+                            </div>
+                            <button className="self-start px-8 py-2.5 text-[#2C3E50] border border-[#2C3E50] rounded-lg text-sm hover:bg-[#2C3E50]/10 transition-colors">
+                                Learn more
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Sensor Metrics Grid */}
+                    <div className="grid grid-cols-3 gap-3">
+                        <div className="bg-[#EFF4FF]/80 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                            <Wind className="text-[#22D3EE] border border-[#22D3EE] mb-2 p-2 bg-[#22D3EE]/10 rounded-lg" size={42} />
+                            <span className="text-sm font-bold text-[#0A3645]">CO₂</span>
+                            <span className="text-xs text-[#176680]">400 - 5000 ppm</span>
+                        </div>
+                        <div className="bg-[#EFF4FF]/80 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                            <Thermometer className="text-[#FB7185] border border-[#FB7185] mb-2 p-2 bg-[#FB7185]/10 rounded-lg" size={42} />
+                            <span className="text-xs font-bold text-[#0A3645]">Temperature</span>
+                            <span className="text-xs text-[#176680]">-40 - 125 °C</span>
+                        </div>
+                        <div className="bg-[#EFF4FF]/80 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                            <Droplet className="text-[#38BDF8] border border-[#38BDF8] mb-2 p-2 bg-[#38BDF8]/10 rounded-lg" size={42} />
+                            <span className="text-xs font-bold text-[#0A3645]">Humidity</span>
+                            <span className="text-xs text-[#176680]">0 - 100% RH</span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Right Image */}
+                {/* <div className="w-full lg:w-3/4 relative z-10 lg:pl-20"> */}
+                    {/* Replace with the second 3D building image */}
+                    {/* <div className="w-full aspect-[16/9] relative rounded-2xl bg-white/40 shadow-sm border border-white flex items-center justify-center overflow-hidden backdrop-blur-sm">
+                         <span className="text-slate-300">Placeholder: 3D Building Image 2</span>
+                         <Image src="/home-imgs/building-isometric-2.png" alt="Building Environment" fill className="object-contain p-8" />
+                    </div>
+                </div> */}
+
+<div className="lg:w-3/5 relative">
+                        <div className="w-full aspect-square relative ">
+                            {/* 1. Blurred image (full area) */}
+                            <Image
+                                src="/iot-imgs/solution-img.png"
+                                alt=""
+                                fill
+                                className="object-contain p-4 blur-xs scale-110"
+                                aria-hidden
+                            />
+                            {/* 2. Sharp image — visible only inside circles via mask (supports multiple circles) */}
+                            <div
+                                className="absolute inset-0"
+                                style={{
+                                    maskImage: 'radial-gradient(circle, black 55%, transparent 55%)',
+                                    maskSize: '14rem 14rem',
+                                    maskRepeat: 'no-repeat',
+                                    maskPosition: '208px 145px',
+                                    maskComposite: 'add',
+                                    WebkitMaskImage: 'radial-gradient(circle, black 55%, transparent 55%)',
+                                    WebkitMaskSize: '14rem 14rem',
+                                    WebkitMaskRepeat: 'no-repeat',
+                                    WebkitMaskPosition: '208px 145px',
+                                    WebkitMaskComposite: 'source-over',
+                                }}
+                            >
+                                <Image
+                                    src="/iot-imgs/solution-img.png"
+                                    alt="Smart Building"
+                                    fill
+                                    className="object-contain p-4"
+                                />
+                            </div>
+                                <div className='absolute z-50 top-[28%] -left-8 rotate-25 w-64 h-[2px] rounded-full bg-linear-90 from-[#EFF4FF] to-[#0A3645]'></div>
+                                <div className='absolute z-50 top-[60%] -left-9 -rotate-25 w-68 h-[2px] rounded-full bg-linear-90 from-[#EFF4FF] to-[#0A3645]'></div>
+
+                        </div>
+                        {/* 3. Gradient rings on top — first circle */}
+                        <div
+                            className="absolute z-10 w-52 h-52 top-38 left-54 rounded-full bg-linear-180 from-[#EFF4FF] to-[#3E78B2] pointer-events-none"
+                            style={{
+                                mask: 'radial-gradient(circle, transparent 55%, black 55%)',
+                                WebkitMask: 'radial-gradient(circle, transparent 55%, black 55%)',
+                            }}
+                        />
+                    </div>
+
+            </div>
+        </div>
+
+
+        {/* =========================================
+            SECTION 3: SOLUTION ARCHITECTURE
+        ========================================= */}
+        <div className="mx-auto px-6 lg:px-32 text-center pt-10">
+            <h3 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-75% to-[#1986AB] text-transparent bg-clip-text mb-6">
+                Solution Architecture
+          </h3>
+
+        <p className="text-[#50717D] font-roboto text-sm md:text-lg mx-auto leading-relaxed mb-16">
+                From sensor to action—with no civil works.<br/>
+                SamaTech connects your existing meters and new sensors, sends data securely to the cloud, and turns it into clear insights on the dashboard and mobile app.
+          </p>
+
+            {/* Architecture Flowchart Row */}
+            {/* Overflow-x-auto allows horizontal scrolling on small screens to preserve layout */}
+            <div className="w-full overflow-x-auto pb-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="flex items-start justify-between  min-w-[900px] relative px-4">
+                    
+                    {/* Background connecting line */}
+                    {/* <div className="absolute top-[40px] left-[5%] right-[5%] h-[2px] bg-blue-200/50 -z-10"></div> */}
+
+                    {ARCHITECTURE_STEPS.map((step, idx) => (
+                        <div key={idx} className={`flex flex-col items-center group relative w-40 ${idx%2 === 0 ? 'mt-7' : 'mt-0'}`}>
+                            
+                            {/* Icon Circle */}
+                            <div className="w-[132px] h-[132px] rounded-full bg-white drop-shadow-lg border border-[#0A3645] flex items-center justify-center text-[#25426D] mb-4">
+                                {step.icon}
+                            </div>
+                            
+                            {/* Label */}
+                            <p className="font-bold text-[#0A3645] text-center px-2 leading-6">
+                                {step.label}
+                            </p>
+
+                            {/* Arrow (except for the last item) */}
+                            {idx !== ARCHITECTURE_STEPS.length - 1 && (
+                                <div className="absolute -right-34  top-8 text-blue-300">
+                                    {/* <ChevronRight size={24} /> */}
+                                    {idx % 2 != 0 ?<svg xmlns="http://www.w3.org/2000/svg" width="144" height="54" viewBox="0 0 144 54" fill="none">
+<path d="M0.202323 7.57834C-0.130587 8.01901 -0.0432313 8.64612 0.397439 8.97903L7.57856 14.4041C8.01923 14.737 8.64634 14.6497 8.97925 14.209C9.31216 13.7683 9.2248 13.1412 8.78414 12.8083L2.40091 7.98601L7.2232 1.60279C7.55611 1.16212 7.46876 0.535008 7.02809 0.202099C6.58742 -0.130811 5.96031 -0.0434551 5.6274 0.397215L0.202323 7.57834ZM143.099 47.2385C143.516 46.8767 143.561 46.2451 143.199 45.8279L137.303 39.0278C136.942 38.6106 136.31 38.5656 135.893 38.9274C135.475 39.2892 135.431 39.9207 135.792 40.338L141.033 46.3825L134.989 51.6231C134.571 51.9849 134.526 52.6165 134.888 53.0338C135.25 53.4511 135.881 53.496 136.299 53.1342L143.099 47.2385ZM1.00023 8.18113L1.13819 9.17156C23.771 6.0188 35.5754 13.7526 53.5969 23.3256C71.6632 32.9224 95.6579 44.1532 142.373 47.4804L142.444 46.4829L142.515 45.4855C96.1408 42.1825 72.4169 31.0581 54.5352 21.5593C36.6087 12.0368 24.2356 3.93477 0.862257 7.19069L1.00023 8.18113Z" fill="#25426D"/>
+</svg>  
+:
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="60" viewBox="0 0 134 60" fill="none">
+<path d="M0.204582 51.9583C-0.129971 52.3978 -0.0449572 53.0252 0.394466 53.3597L7.55528 58.8116C7.9947 59.1462 8.62213 59.0611 8.95669 58.6217C9.29124 58.1823 9.20623 57.5549 8.7668 57.2203L2.40164 52.3742L7.24773 46.009C7.58228 45.5696 7.49727 44.9422 7.05785 44.6076C6.61842 44.2731 5.99099 44.3581 5.65644 44.7975L0.204582 51.9583ZM133.617 7.40226C133.971 6.97799 133.913 6.34743 133.489 5.99385L126.575 0.231969C126.151 -0.121611 125.52 -0.0643054 125.167 0.359959C124.813 0.784226 124.87 1.41479 125.295 1.76837L131.44 6.89004L126.319 13.0356C125.965 13.4599 126.022 14.0905 126.447 14.4441C126.871 14.7976 127.501 14.7403 127.855 14.3161L133.617 7.40226ZM1.00023 52.5641L1.1345 53.555C40.0478 48.2825 59.9214 37.9749 76.6654 28.3942C93.3435 18.8512 106.758 10.1372 132.939 7.75795L132.849 6.76205L132.758 5.76615C106.091 8.18954 92.3312 17.1262 75.6721 26.6583C59.0789 36.1527 39.4525 46.3449 0.865959 51.5732L1.00023 52.5641Z" fill="#25426D"/>
+</svg>}
+                                </div>
+                            )}
+
+                        </div>
+                    ))}
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+  );
+}
