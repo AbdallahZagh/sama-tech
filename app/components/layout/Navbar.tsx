@@ -420,7 +420,7 @@ export default function Navbar() {
                         {/* Product Cards Row */}
                         <div className="flex gap-8 overflow-x-auto pb-6 px-2 scrollbar-hide">
                           {FEATURED_PRODUCTS.map((product, i) => (
-                            <div key={i} className="flex flex-col items-center gap-4 font-roboto group cursor-pointer min-w-[140px]">
+                            <Link href={'/products/1'} key={i} className="flex flex-col items-center gap-4 font-roboto group cursor-pointer min-w-[140px]">
                               {/* White Card Box */}
                                <div className="w-[160px] h-[160px] bg-white rounded-[36px] shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex items-center justify-center p-6 transition-transform duration-300 group-hover:scale-90 border border-slate-50">
                                   {/* Product Image Placeholder */}
@@ -430,7 +430,7 @@ export default function Navbar() {
                                </div>
                                {/* Text Below Card */}
                                <span className="font-bold text-[#0A3645] text-sm tracking-wide">{product.title}</span>
-                            </div>
+                            </Link>
                           ))}
                         </div>
                       </div>

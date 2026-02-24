@@ -56,6 +56,7 @@
 
 import Image from 'next/image';
 import { Heart } from 'lucide-react';
+import Link from 'next/link';
 
 type ProductCardViewMode = 'grid' | 'list';
 
@@ -116,9 +117,9 @@ export default function ProductCard({ data, viewMode }: ProductCardProps) {
            </div>
         )}
 
-        <button className="mt-auto w-full py-3 rounded-[30px] bg-[#2C3E50] hover:bg-[#2C3E50]/75 text-white transition-colors duration-200">
+        <Link href={'/products/1'} className="mt-auto w-full flex justify-center items-center py-3 rounded-[30px] bg-[#2C3E50] hover:bg-[#2C3E50]/75 text-white transition-colors duration-200">
           Inquire Now
-        </button>
+        </Link>
       </div>
     </div>
   );

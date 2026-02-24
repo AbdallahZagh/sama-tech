@@ -13,8 +13,8 @@ const FOOTER_LINKS = {
     { name: "Updates", href: "#" },
   ],
   company: [
-    { name: "About", href: "#" },
-    { name: "Contact us", href: "#" },
+    { name: "About", href: "/about" },
+    { name: "Contact us", href: "/contact" },
     { name: "Careers", href: "#" },
     { name: "Culture", href: "#" },
     { name: "Blog", href: "#" },
@@ -55,7 +55,7 @@ export default function Footer() {
             </Link>
             
             <p className="text-slate-500 font-lato text-lg leading-7 max-w-sm">
-              At JSR AL SAMA, we understand the critical role that technology plays in today's business environment
+              At JSR AL SAMA, we understand the critical role that technology plays in today&apos;s business environment
             </p>
 
             {/* Social Icons */}
