@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lato, Roboto } from "next/font/google"; // Import // Clean, modern font like in the video
+import { Lato, Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";

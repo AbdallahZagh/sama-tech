@@ -39,11 +39,11 @@ const PLATFORMS = [
 // Keep slide animations for the list items below the hero
 const slideInLeft = {
   hidden: { opacity: 0, x: -100 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
 };
 const slideInRight = {
   hidden: { opacity: 0, x: 100 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
 };
 
 export default function Platforms() {

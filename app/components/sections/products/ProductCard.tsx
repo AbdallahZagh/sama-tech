@@ -57,7 +57,24 @@
 import Image from 'next/image';
 import { Heart } from 'lucide-react';
 
-export default function ProductCard({ data, viewMode }) {
+type ProductCardViewMode = 'grid' | 'list';
+
+interface ProductCardData {
+  id: number;
+  title: string;
+  description: string;
+  price: number;
+  category: string;
+  connectivity: string;
+  image: string;
+}
+
+interface ProductCardProps {
+  data: ProductCardData;
+  viewMode: ProductCardViewMode;
+}
+
+export default function ProductCard({ data, viewMode }: ProductCardProps) {
   const isList = viewMode === 'list';
 
   return (

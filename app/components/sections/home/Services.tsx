@@ -5,8 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Building2, GraduationCap, HeartPulse, Sprout, HardHat, Settings, Wind, Droplets, MapPin, Waves, Zap } from 'lucide-react';
 import Image from 'next/image';
 import SectionDivider from './SectionDivider'; // Make sure this path matches your project
-import { useEffect, useState } from 'react';
-import { useRef } from 'react';
+import { useEffect, useState, useRef, type MouseEvent as ReactMouseEvent } from 'react';
 
 // --- 1. DATA ---
 const SERVICES = [
@@ -142,7 +141,7 @@ export default function Services() {
 
   // --- MOUSE HANDLERS ---
 
-  const startDragging = (e: MouseEvent) => {
+  const startDragging = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (!sliderRef.current) return;
     setIsDown(true);
     setIsAutoScrolling(false);
@@ -157,7 +156,7 @@ export default function Services() {
     // It will be cleared by onMouseLeave on the card itself
   };
 
-  const handleMouseMove = (e: MouseEvent) => {
+  const handleMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (!isDown || !sliderRef.current) return;
     e.preventDefault();
     const x = e.pageX - sliderRef.current.offsetLeft;
@@ -211,7 +210,7 @@ export default function Services() {
             }}
           >
             <Link
-              href="/services"
+              href="/iot"
               className="group relative font-roboto inline-flex items-center gap-2 rounded-[10px] bg-[#F5FAFF] px-8 py-2.5 text-sm text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
             >
               Explore Solutions

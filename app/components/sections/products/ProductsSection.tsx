@@ -135,7 +135,7 @@ const MOCK_PRODUCTS = Array.from({ length: 45 }).map((_, i) => ({
 
 export default function ProductsSection() {
   // State
-  const [viewMode, setViewMode] = useState('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState('recommended');
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -143,10 +143,10 @@ export default function ProductsSection() {
   const itemsPerPage = 9;
 
   const [filters, setFilters] = useState({
-    categories: [],
-    connectivity: [],
-    minPrice: '',
-    maxPrice: ''
+    categories: [] as string[],
+    connectivity: [] as string[],
+    minPrice: '' as string,
+    maxPrice: '' as string,
   });
 
   // Filtering Logic
@@ -178,8 +178,15 @@ export default function ProductsSection() {
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
-
-  useEffect(() => setCurrentPage(1), [filters, searchQuery]);
+  
+  // Wrap setFilters so any filter change resets to page 1
+  const setFiltersWithReset: typeof setFilters = (updater) => {
+    setFilters((prev) => {
+      const next = typeof updater === 'function' ? (updater as (p: typeof prev) => typeof prev)(prev) : updater;
+      return next;
+    });
+    setCurrentPage(1);
+  };
 
   return (
     <section className="mx-auto -mt-8 relative z-20 font-roboto">
@@ -197,7 +204,10 @@ export default function ProductsSection() {
                 type="text" 
                 placeholder="Search..." 
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 className="w-full pl-10 pr-4 py-2 rounded-full bg-[#0A36451A] border border-[#0A3645] text-[#6B8A94] outline-none text-lg transition-all focus:ring-2 focus:ring-[#0A3645]/20"
               />
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
@@ -218,7 +228,7 @@ export default function ProductsSection() {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar */}
           <aside className="lg:w-1/4 flex-shrink-0">
-            <ProductsFilter filters={filters} setFilters={setFilters} />
+            <ProductsFilter filters={filters} setFilters={setFiltersWithReset} />
           </aside>
 
           {/* Main Content */}

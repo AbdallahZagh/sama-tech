@@ -80,7 +80,7 @@ export default function CarbonFootprint() {
             }}
           >
             <Link
-              href="/carbon-footprint"
+              href="/esg"
               className="group relative font-roboto inline-flex items-center gap-2 rounded-[10px] bg-[#F8F9FA] px-8 py-2.5 text-sm text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
             >
               Explore Carbon Footprint

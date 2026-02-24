@@ -55,7 +55,7 @@ const NAV_ITEMS: MenuItem[] = [
       { 
         title: "Hardware Design Services", 
         description: "From Concept to Certified Product – Fast and Reliable",         
-        href: "/carbon",
+        href: "/hardware",
         image: "/nav-imgs/hardware-solution.png", 
         gridClass: "md:col-span-2 md:row-span-5", 
       },
@@ -69,7 +69,7 @@ const NAV_ITEMS: MenuItem[] = [
       { 
         title: "Carbon Footprint ", 
         description: "Understand, measure, and reduce your organization’s environmental impact through data-driven ESG analytics.", 
-        href: "/assets",
+        href: "/esg",
         image: "/nav-imgs/carbon-solution.png", 
         gridClass: "md:col-span-3 md:row-span-4", 
       },

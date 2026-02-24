@@ -33,9 +33,15 @@
 
 import { ChevronDown, ChevronRight, Play } from 'lucide-react';
 
-export default function ProductsPagination({ currentPage, totalPages, onPageChange }) {
+interface ProductsPaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+}
+
+export default function ProductsPagination({ currentPage, totalPages, onPageChange }: ProductsPaginationProps) {
   const getPageNumbers = () => {
-    const pages = [];
+    const pages: Array<number | '...'> = [];
     if (totalPages <= 7) {
       for (let i = 1; i <= totalPages; i++) pages.push(i);
     } else {

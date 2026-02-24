@@ -144,22 +144,34 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import { ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react';
 
-export default function ProductsFilter({ filters, setFilters }) {
+type ProductsFilterState = {
+  categories: string[];
+  connectivity: string[];
+  minPrice: string;
+  maxPrice: string;
+};
+
+interface ProductsFilterProps {
+  filters: ProductsFilterState;
+  setFilters: Dispatch<SetStateAction<ProductsFilterState>>;
+}
+
+export default function ProductsFilter({ filters, setFilters }: ProductsFilterProps) {
   const [openSections, setOpenSections] = useState([0, 1]);
 
-  const FILTER_CONFIG = [
+  const FILTER_CONFIG: { id: 'categories' | 'connectivity'; name: string; options: string[] }[] = [
     { id: 'categories', name: "Device Type", options: ["Sensors", "Gateway", "Actuators", "Controllers"] },
     { id: 'connectivity', name: "Connectivity", options: ["LoRaWAN", "NB-IoT", "Wi-Fi", "Bluetooth"] }
   ];
 
-  const toggleSection = (index) => {
+  const toggleSection = (index: number) => {
     setOpenSections(prev => prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]);
   };
 
-  const handleCheckboxChange = (group, value) => {
+  const handleCheckboxChange = (group: 'categories' | 'connectivity', value: string) => {
     setFilters(prev => {
       const current = prev[group];
       const updated = current.includes(value) ? current.filter(item => item !== value) : [...current, value];
@@ -167,7 +179,7 @@ export default function ProductsFilter({ filters, setFilters }) {
     });
   };
 
-  const handlePriceChange = (type, action) => {
+  const handlePriceChange = (type: 'minPrice' | 'maxPrice', action: 'inc' | 'dec') => {
     setFilters(prev => {
       const val = Number(prev[type] || 0);
       const newVal = action === 'inc' ? val + 10 : Math.max(0, val - 10);
@@ -222,7 +234,7 @@ export default function ProductsFilter({ filters, setFilters }) {
       <div className="space-y-3">
         <span className="font-bold text-[#16324F] block font-lato text-lg">Price Range (USD)</span>
         <div className="flex items-center gap-4">
-          {['minPrice', 'maxPrice'].map((type) => (
+          {(['minPrice', 'maxPrice'] as const).map((type) => (
             <div key={type} className="relative flex items-center w-full border border-[#C4C4C4] rounded-[5px] px-2 py-2.5">
               <button onClick={() => handlePriceChange(type, 'dec')} className="text-[#8C8C8C] hover:text-[#16324F]"><Minus size={16}/></button>
               <input
