@@ -211,7 +211,6 @@ interface ShowcaseData {
 }
 
 export default function ProductShowcase({ data }: { data: ShowcaseData }) {
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   // Helper to render icon safely
   const renderIcon = (iconName: string, className?: string, size: number = 24) => {

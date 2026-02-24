@@ -1,8 +1,8 @@
-import CTA from "@/app/components/layout/CTA";
+
 import ProductHero from "@/app/components/sections/product/ProductHero";
 import ProductShowcase from "@/app/components/sections/product/ProductShowcase";
 
-async function getProductData(id: string) {
+async function getProductData() {
     await new Promise(resolve => setTimeout(resolve, 100));
     
     return {
@@ -82,8 +82,8 @@ async function getProductData(id: string) {
     };
 }
       
-export default async function ProductPage({ params }: { params: { id: string } }) {
-    const product = await getProductData(params.id);
+export default async function ProductPage() {
+    const product = await getProductData();
 
     return (
         <main className="bg-[#EFF4FF] min-h-screen pb-24"> 

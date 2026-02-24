@@ -2,7 +2,6 @@
 
 import { Leaf, Settings, Headset } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import CTA from '../../layout/CTA';
 
 const FEATURES = [

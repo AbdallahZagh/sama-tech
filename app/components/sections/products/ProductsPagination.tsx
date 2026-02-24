@@ -31,7 +31,7 @@
 
 'use client';
 
-import { ChevronDown, ChevronRight, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 interface ProductsPaginationProps {
   currentPage: number;

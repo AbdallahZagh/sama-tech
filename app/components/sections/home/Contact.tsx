@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -29,7 +28,7 @@ export default function Contact() {
             
             {/* Description */}
             <p className="text-[#FCFEFE] text-sm lg:text-lg mb-12 max-w-2xl opacity-80 leading-relaxed">
-              Tell us about your project. We'll share what's possible, map out the best approach, and help you get from concept to working product.
+              Tell us about your project. We&apos;ll share what&apos;s possible, map out the best approach, and help you get from concept to working product.
             </p>
 
             {/* Contact Details */}

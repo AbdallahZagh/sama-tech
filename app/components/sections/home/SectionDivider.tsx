@@ -1,12 +1,6 @@
 'use client';
 
-import { ArrowDown } from 'lucide-react';
-
-interface SectionDividerProps {
-  className?: string;
-}
-
-export default function SectionDivider({ className = "" }: SectionDividerProps) {
+export default function SectionDivider() {
   return (
     <>
     {/* Bottom Separator Line (Full Width) */}

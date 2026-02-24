@@ -1,6 +1,6 @@
 'use client';
 
-import { Eye, Users } from 'lucide-react';
+import { Eye } from 'lucide-react';
 
 export default function MissionVision() {
   return (

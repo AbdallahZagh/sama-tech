@@ -3,9 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { 
-    Building2, GraduationCap, Sprout, HeartPulse, Droplet, 
-    BellRing, Smartphone, LayoutDashboard, Zap, 
-    Wind, Thermometer, Cloud, Database, Wifi, Server, ChevronRight, 
+    Building2, GraduationCap, Sprout, HeartPulse, Droplet, Smartphone, Zap, 
+    Wind, Thermometer, Cloud, Database, Wifi, Server, 
     Leaf,
     Bell,
     Globe,

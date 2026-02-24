@@ -1,6 +1,5 @@
-import { LeafyGreen, Lock } from 'lucide-react'
+
 import Image from 'next/image'
-import React from 'react'
 
 export const CrmHero = () => {
   return (

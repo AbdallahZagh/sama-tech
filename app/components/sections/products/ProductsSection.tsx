@@ -113,7 +113,7 @@
 
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, LayoutGrid, List as ListIcon, ArrowLeft, Heart, ShoppingCart, ChevronDown } from 'lucide-react';
 import ProductsFilter from './ProductsFilter';

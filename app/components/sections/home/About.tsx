@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight, CornerDownRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import SectionDivider from './SectionDivider';
 // import SectionDivider from '@/components/ui/SectionDivider';
 

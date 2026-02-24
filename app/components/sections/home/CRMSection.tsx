@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ArrowRight, Settings, Send } from 'lucide-react';
+import { ArrowRight, Settings } from 'lucide-react';
 import SectionDivider from './SectionDivider';
 
 // --- 1. DATA ---
@@ -67,18 +67,6 @@ const cardEntrance = {
       type: "tween" as const,
       duration: 0.5,
       ease: "easeOut" as const
-    }
-  }
-};
-
-const floatAnimation = {
-  animate: {
-    y: [0, -10, 0],
-    rotate: [0, 5, 0],
-    transition: {
-      duration: 4,
-      repeat: Infinity,
-      ease: "easeInOut" as const
     }
   }
 };

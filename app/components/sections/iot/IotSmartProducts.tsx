@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Box, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 // --- MOCK DATA ---
 const PRODUCTS = [

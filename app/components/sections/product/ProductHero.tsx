@@ -1,6 +1,6 @@
 'use client';
 
-import { ShieldCheck, Activity, Award } from 'lucide-react';
+import { Activity } from 'lucide-react';
 
 interface HeaderProps {
   title: string;
