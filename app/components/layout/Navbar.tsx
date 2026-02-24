@@ -107,6 +107,7 @@ export default function Navbar() {
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileExpandedItem, setMobileExpandedItem] = useState<string | null>(null);
   const [indicatorX, setIndicatorX] = useState<number | null>(null);
   const { scrollY } = useScroll();
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -122,10 +123,21 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isMobileMenuOpen]);
+
   useMotionValueEvent(scrollY, "change", (latest) => setIsScrolled(latest > 50));
 
   return (
     <div className="w-full flex justify-center items-center">
+      {/* Overlay: behind nav so nav + mobile menu stay visible and clickable */}
       <AnimatePresence>
         {isOverlayActive && (
           <motion.div
@@ -133,15 +145,17 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#E5F0FE]/20 backdrop-blur-3xl"
+            className="fixed inset-0 z-[45] bg-[#E5F0FE]/30 backdrop-blur-sm"
             onClick={() => { setActiveTab(null); setIsMobileMenuOpen(false); }}
+            aria-hidden
           />
         )}
       </AnimatePresence>
 
+      {/* Nav: above overlay and mobile menu so bar + close button stay visible */}
       <nav 
         ref={dropdownRef}
-        className={`fixed left-1/2 -translate-x-1/2 top-4 backdrop-blur-sm md:top-6 z-100 transition-all duration-300 w-[75%] rounded-full text-[#25426D] ${
+        className={`fixed left-1/2 -translate-x-1/2 top-4 backdrop-blur-sm md:top-6 z-[55] transition-all duration-300 w-[95%] sm:w-[85%] lg:w-[75%] rounded-full text-[#25426D] ${
           isScrolled && !activeTab ? "bg-[#F8F8F9CF]/80 shadow-sm py-4" : activeTab ? "bg-[#F8F8F9]/55 backdrop-blur-xs py-4" : "bg-[#F8F8F9CF] py-4"
         }  `}
       >
@@ -160,7 +174,7 @@ export default function Navbar() {
               <Link
               href={item.href}
                 onClick={(e) => {
-                  const rect = (e.currentTarget as HTMLButtonElement).getBoundingClientRect();
+                  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                   const centerX = rect.left + rect.width / 2;
                   setIndicatorX(centerX);
                   if (item.hasDropdown) {
@@ -182,7 +196,7 @@ export default function Navbar() {
             </div>
           ))}
         </div>
-
+        <div className='flex justify-center items-center gap-4'>
         {/* CTA */}
         <div className="hidden sm:flex z-50 relative">
            <Link href="/contact" className="bg-[#0A3645] font-lato text-white px-6 py-2.5 rounded-3xl text-sm font-bold hover:bg-[#0A3645]/95 transition-all hover:scale-105">
@@ -195,6 +209,7 @@ export default function Navbar() {
           {isMobileMenuOpen ? <X /> : <Menu />}
         </button>
       </div>
+        </div>
 
       {/* --- MEGA MENU DROPDOWN --- */}
       <AnimatePresence>
@@ -431,25 +446,79 @@ export default function Navbar() {
           </>
         )}
       </AnimatePresence>
+    </nav>
 
-      {/* MOBILE MENU */}
+      {/* MOBILE MENU — sibling of nav so fixed is relative to viewport (nav has transform) */}
       {isMobileMenuOpen && (
-         <div className="lg:hidden fixed inset-0 top-[80px] bg-white/95 backdrop-blur-md z-50 p-6 overflow-y-auto">
+        <div
+          className="lg:hidden fixed inset-x-0 bottom-0 z-[50] overflow-y-auto"
+          style={{ top: '5.5rem', boxShadow: '0 -4px 24px rgba(0,0,0,0.12)' }}
+        >
+          <div className="px-6 py-6 pb-12">
+            {/* <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Menu</p> */}
             {NAV_ITEMS.map((item) => (
-              <div key={item.name} className="py-4 border-b border-slate-100">
-                <Link href={item.href} className="text-lg font-bold text-slate-800 block mb-2">{item.name}</Link>
-                {item.items && (
-                  <div className="pl-4 flex flex-col gap-2">
-                    {item.items.map(sub => (
-                       <Link key={sub.title} href={sub.href} className="text-sm text-slate-500 py-1">{sub.title}</Link>
-                    ))}
-                  </div>
+              <div key={item.name} className="border-b border-slate-100 last:border-b-0">
+                {item.hasDropdown && (item.items?.length ?? 0) > 0 ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setMobileExpandedItem(mobileExpandedItem === item.name ? null : item.name)}
+                      className="w-full py-4 flex items-center justify-between text-left text-base font-bold text-[#25426D]"
+                    >
+                      {item.name}
+                      <ChevronDown
+                        size={20}
+                        className={`shrink-0 ml-2 transition-transform duration-200 ${mobileExpandedItem === item.name ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    {mobileExpandedItem === item.name && (
+                      <div className="pl-3 pb-4 flex flex-col gap-1">
+                        {item.items!.map((sub) => (
+                          <Link
+                            key={sub.title}
+                            href={sub.href}
+                            onClick={() => { setIsMobileMenuOpen(false); setMobileExpandedItem(null); }}
+                            className="text-[#0A3645] font-medium py-2.5 px-3 rounded-lg hover:bg-slate-50 active:bg-slate-100"
+                          >
+                            {sub.title}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) 
+                : item.name === 'Products' ? (
+                  <Link
+                    href="/products"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block py-4 text-base font-bold text-[#25426D]"
+                  >
+                    {item.name}
+                  </Link>
+                ) 
+                : (
+                  <Link
+                    href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block py-4 text-base font-bold text-[#25426D]"
+                  >
+                    {item.name}
+                  </Link>
                 )}
               </div>
             ))}
-         </div>
+            {/* <div className="pt-6">
+              <Link
+                href="/contact"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-center bg-[#0A3645] text-white px-6 py-3.5 rounded-3xl text-sm font-bold hover:bg-[#0A3645]/95 active:scale-[0.98] transition-all"
+              >
+                Contact us
+              </Link>
+            </div> */}
+          </div>
+        </div>
       )}
-    </nav>
     </div>
   );
 }
