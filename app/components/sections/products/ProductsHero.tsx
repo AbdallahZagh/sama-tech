@@ -43,7 +43,7 @@ export default function ProductsHero() {
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#768A91] md:text-2xl max-w-5xl"
+            className="text-lg text-[#768A91] max-w-5xl"
           >
 Home / <span className="text-[#0A3645] font-bold underline font-roboto">Products</span> </p>
         </div>

@@ -123,6 +123,12 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const closeMenus = () => {
+    setActiveTab(null);
+    setIsMobileMenuOpen(false);
+    setMobileExpandedItem(null);
+  };
+
   // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -199,7 +205,11 @@ export default function Navbar() {
         <div className='flex justify-center items-center gap-4'>
         {/* CTA */}
         <div className="hidden sm:flex z-50 relative">
-           <Link href="/contact" className="bg-[#0A3645] font-lato text-white px-6 py-2.5 rounded-3xl text-sm font-bold hover:bg-[#0A3645]/95 transition-all hover:scale-105">
+           <Link
+             href="/contact"
+             onClick={closeMenus}
+             className="bg-[#0A3645] font-lato text-white px-6 py-2.5 rounded-3xl text-sm font-bold hover:bg-[#0A3645]/95 transition-all hover:scale-105"
+           >
              Contact us
            </Link>
         </div>
@@ -317,6 +327,7 @@ export default function Navbar() {
                             <Link
                               key={subItem.title}
                               href={subItem.href}
+                              onClick={closeMenus}
                               className={`
                                 ${subItem.gridClass} 
                                 group relative flex flex-col p-6 rounded-[32px] bg-slate-50 overflow-hidden 
@@ -372,6 +383,7 @@ export default function Navbar() {
                           <Link
                             key={vertical.title}
                             href="#"
+                            onClick={closeMenus}
                             className={`group relative overflow-hidden rounded-[40px] border border-slate-100 p-8 transition-all duration-300 min-h-[100px] flex flex-col justify-between ${
                                 // Specific active style for first item as seen in screenshot (shadow + border)
                                 index === 0 
@@ -401,7 +413,11 @@ export default function Navbar() {
                         <div className="flex items-end justify-between mb-6 px-2">
                           <div>
                             <h3 className="text-2xl font-bold font-lato text-[#0A3645]">Sama-Tech Products</h3>
-                            <Link href="/products" className="inline-flex items-center gap-2 font-roboto text-sm font-bold text-slate-500 hover:text-[#0A3645] mt-2 transition-colors">
+                            <Link
+                              href="/products"
+                              onClick={closeMenus}
+                              className="inline-flex items-center gap-2 font-roboto text-sm font-bold text-slate-500 hover:text-[#0A3645] mt-2 transition-colors"
+                            >
                               View All Products <ArrowUpRight size={16} />
                             </Link>
                           </div>
@@ -420,7 +436,12 @@ export default function Navbar() {
                         {/* Product Cards Row */}
                         <div className="flex gap-8 overflow-x-auto pb-6 px-2 scrollbar-hide">
                           {FEATURED_PRODUCTS.map((product, i) => (
-                            <Link href={'/products/1'} key={i} className="flex flex-col items-center gap-4 font-roboto group cursor-pointer min-w-[140px]">
+                            <Link
+                              href={'/products/1'}
+                              key={i}
+                              onClick={closeMenus}
+                              className="flex flex-col items-center gap-4 font-roboto group cursor-pointer min-w-[140px]"
+                            >
                               {/* White Card Box */}
                                <div className="w-[160px] h-[160px] bg-white rounded-[36px] shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex items-center justify-center p-6 transition-transform duration-300 group-hover:scale-90 border border-slate-50">
                                   {/* Product Image Placeholder */}

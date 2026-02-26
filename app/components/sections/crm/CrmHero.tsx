@@ -52,7 +52,7 @@ export const CrmHero = () => {
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#50717D] md:text-2xl max-w-5xl"
+            className="text-lg text-[#50717D] max-w-5xl"
           >
 AI-assisted centralized platform managing meetings, bookings, transportation, suppliers, and compliance with full lifecycle control.</p>
              <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-9 py-4 rounded-[10px] font-bold'>Get Started</button>

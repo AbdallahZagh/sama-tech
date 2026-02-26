@@ -26,6 +26,11 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: "Sama Tech",
   description: "IoT Solutions",
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({

@@ -42,7 +42,7 @@ export default function ProductHeader({ title, description, features }: HeaderPr
                 {title}
             </h1>
             
-            <p className="text-[#50717D] text-lg md:text-xl leading-relaxed font-roboto max-w-2xl mx-auto">
+            <p className="text-[#50717D] text-lg leading-relaxed font-roboto max-w-2xl mx-auto">
                 {description}
             </p>
 

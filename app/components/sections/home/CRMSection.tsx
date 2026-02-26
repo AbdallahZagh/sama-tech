@@ -105,6 +105,11 @@ export default function CRMSection() {
           >
             <Link
               href="/crm"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.sessionStorage.setItem("restoreSectionId", "crm");
+                }
+              }}
               className="group font-roboto relative inline-flex items-center gap-2 rounded-[10px] bg-[#F5FAFF] px-8 py-2.5 text-sm text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
             >
               Explore CRM

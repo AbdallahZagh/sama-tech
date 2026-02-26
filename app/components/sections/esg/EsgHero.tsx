@@ -49,7 +49,7 @@ export const EsgHero = () => {
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#50717D] md:text-2xl"
+            className="text-lg text-[#50717D]"
           >
             Track, analyze, and reduce emissions across Scope 1, 2, and 3 with a smart carbon management 
              </p>

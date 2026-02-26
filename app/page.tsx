@@ -1,3 +1,7 @@
+'use client';
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Hero from "./components/sections/home/Hero";
 import About from "./components/sections/home/About";
 import Services from "./components/sections/home/Services";
@@ -8,6 +12,37 @@ import ZoomIntro from "./components/sections/home/ZoomIntro";
 import Platforms from "./components/sections/home/Platforms";
 
 export default function Home() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (pathname !== "/") return;
+
+    // Let us control scroll position when returning to home
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    const sectionId = window.sessionStorage.getItem("restoreSectionId");
+    if (!sectionId) return;
+
+    window.sessionStorage.removeItem("restoreSectionId");
+
+    const scrollToSection = () => {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+
+      const navbarOffset = 120;
+      const rect = el.getBoundingClientRect();
+      const targetY = rect.top + window.scrollY - navbarOffset;
+
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    };
+
+    // Defer a bit so we run after Next.js restores scroll
+    setTimeout(scrollToSection, 50);
+  }, [pathname]);
+
   return (
     <div className="w-full min-h-screen bg-[#EFF4FF]">
 
