@@ -59,7 +59,7 @@ export default function EsgAbout() {
             <h3 className="text-2xl font-semibold font-lato text-[#002101] mb-3 text-center">
               Carbon Emissions Overview
             </h3>
-            <p className="text-[#50717D] text-lg font-roboto leading-relaxed text-center px-4">
+            <p className="text-[#50717D]  font-roboto leading-relaxed text-center px-4">
               Track CO2 trends and monthly changes with high-precision real-time metrics and dynamic visualizations.
             </p>
           </div>
@@ -94,7 +94,7 @@ export default function EsgAbout() {
             <h3 className="text-2xl font-semibold font-lato text-[#002101] mb-3 text-center">
               Carbon Footprint Analyzer
             </h3>
-            <p className="text-[#50717D] text-lg font-roboto leading-relaxed text-center px-4">
+            <p className="text-[#50717D] font-roboto leading-relaxed text-center px-4">
               Get instant sustainability scores with AI-powered insights that identify specific areas for decarbonization.
             </p>
           </div>

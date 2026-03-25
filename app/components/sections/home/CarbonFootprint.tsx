@@ -59,12 +59,12 @@ export default function CarbonFootprint() {
           className="text-center max-w-4xl flex flex-col items-center"
         >
           {/* Badge */}
-          <div className="flex items-center gap-2 font-roboto text-[#0A3645] mb-4">
-            <Settings size={20} className="text-[#1C9CBD]" /> 
+          <div className="flex items-center gap-2 font-roboto text-[#0A3645] text-sm mb-4">
+            <Settings size={16} className="text-[#1C9CBD]" /> 
             <span className="">Services</span>
           </div>
 
-          <h2 className="text-4xl lg:text-6xl pb-1 font-bold font-lato bg-linear-90 from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text mb-6">
+          <h2 className="text-4xl lg:text-5xl pb-1 font-bold font-lato bg-linear-90 from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text mb-6">
             Carbon Footprint Services
           </h2>
           
@@ -86,7 +86,7 @@ export default function CarbonFootprint() {
                   window.sessionStorage.setItem("restoreSectionId", "carbon-footprint");
                 }
               }}
-              className="group relative font-roboto inline-flex items-center gap-2 rounded-[10px] bg-[#F8F9FA] px-8 py-2.5 text-sm text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
+              className="group relative font-roboto inline-flex items-center gap-2 rounded-[10px] bg-[#F8F9FA] px-8 py-2.5 text-xs text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
             >
               Explore Carbon Footprint
               <ArrowRight
@@ -113,7 +113,7 @@ export default function CarbonFootprint() {
               className="relative group p-6 flex flex-col"
             >
               {/* Large Background Number */}
-              <div className="absolute top-10 right-4 lg:-right-10 font-roboto text-[275px] leading-none font-bold select-none pointer-events-none z-0">
+              <div className="absolute top-8 -right-14 font-roboto text-[275px] leading-none font-bold select-none pointer-events-none z-0">
                 <span className="bg-gradient-to-b from-[#1C9CBD]/75  to-90% to-[#4ADEB74D]/50 text-transparent bg-clip-text">
                     {scope.id}
                 </span>
@@ -121,10 +121,10 @@ export default function CarbonFootprint() {
 
               {/* Content (Sits on top of number) */}
               <div className="relative z-10 mt-16 lg:mt-24">
-                  <h3 className="text-2xl font-medium leading-[150%] text-[#0A3645] mb-4">
+                  <h3 className="text-xl font-medium leading-[150%] text-[#0A3645] mb-4">
                     {scope.title}
                   </h3>
-                  <p className="text-[#0A3645B2]">
+                  <p className="text-[#0A3645B2] text-sm">
                     {scope.description}
                   </p>
               </div>

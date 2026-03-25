@@ -8,54 +8,54 @@ export default function Contact() {
     <section className="relative w-full py-24 overflow-hidden" id="contact">
       
       {/* Dark Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#020816] to-[#EFF4FF] to-99% z-0" />
+      <div className="absolute inset-0 bg-[#EFF4FF] z-0" />
 
       <div className="relative z-10 mx-auto px-6 lg:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           
           {/* --- LEFT COLUMN: TEXT & INFO --- */}
-          <div className="flex flex-col font-roboto text-white pt-4">
+          <div className="flex flex-col font-roboto text-[#0A3645] pt-4">
             {/* Tag */}
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-2 h-2 rounded-full bg-white" />
-              <span className="font-medium tracking-wide">Contact Us</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-[#0A3645]" />
+              <span className="text-sm font-medium tracking-wide">Contact Us</span>
             </div>
 
             {/* Headline */}
-            <h2 className="text-4xl lg:text-6xl pb-1 font-lato font-bold mb-6 bg-gradient-to-r from-[#FFFFFF] to-[#1986AB] text-transparent bg-clip-text">
+            <h2 className="text-4xl lg:text-5xl pb-1 font-lato font-bold mb-6 bg-gradient-to-r from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text">
               Let’s talk about your IOT project
             </h2>
             
             {/* Description */}
-            <p className="text-[#FCFEFE] text-sm lg:text-lg mb-12 max-w-2xl opacity-80 leading-relaxed">
+            <p className="text-[#4F707D] text-sm lg:text-base mb-12 max-w-2xl opacity-80 leading-relaxed">
               Tell us about your project. We&apos;ll share what&apos;s possible, map out the best approach, and help you get from concept to working product.
             </p>
 
             {/* Contact Details */}
-            <div className="flex flex-col gap-8 text-white">
+            <div className="flex flex-col gap-8 text-[#0A3645]">
               
               {/* Email */}
-              <a href="mailto:info@sama-tech.ae" className="w-fit flex items-center gap-5 hover:text-white/80 transition-colors group">
-                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
-                   <Mail size={24} />
+              <a href="mailto:info@sama-tech.ae" className="w-fit flex items-center gap-5 transition-colors group">
+                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
+                   <Mail size={20} />
                 </div>
-                <span className="text-lg leading-[111%]">info@sama-tech.ae</span>
+                <span className="leading-[111%]">info@sama-tech.ae</span>
               </a>
 
               {/* Phone */}
-              <a href="tel:+971554696736" className="w-fit flex items-center gap-5 hover:text-white/80 transition-colors group">
-                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
-                   <Phone size={24} />
+              <a href="tel:+971554696736" className="w-fit flex items-center gap-5 transition-colors group">
+                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
+                   <Phone size={20}  />
                 </div>
-                <span className="text-lg leading-[111%]">+971 55 469 6736</span>
+                <span className="leading-[111%]">+971 55 469 6736</span>
               </a>
 
               {/* Address */}
-              <div className="w-fit flex items-center gap-5 hover:text-white/80 transition-colors group cursor-default">
-                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
-                   <MapPin size={24} />
+              <div className="w-fit flex items-center gap-5 transition-colors group cursor-default">
+                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
+                   <MapPin size={20} />
                 </div>
-                <span className="text-lg leading-[111%]">
+                <span className="leading-[111%]">
                   United Arab Emirates Dubai
                 </span>
               </div>
@@ -65,27 +65,27 @@ export default function Contact() {
 
 
           {/* --- RIGHT COLUMN: FORM --- */}
-          <div className="w-full font-roboto">
+          <div className="w-full font-roboto text-[#0A3645]">
             <form className="flex flex-col gap-6">
               
               {/* Row 1: First Name & Company Size */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="firstName" className="text-xl font-bold leading-[150%] text-white">First Name</label>
+                    <label htmlFor="firstName" className="font-bold leading-[150%] text-[#0A3645]">First Name</label>
                   <input 
                     type="text" 
                     id="firstName" 
                     placeholder="Enter your name"
-                    className="w-full px-5 py-3.5 rounded-xl bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl text-sm bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="companySize" className="text-xl font-bold leading-[150%] text-white">Company Size</label>
+                  <label htmlFor="companySize" className="font-bold leading-[150%] text-[#0A3645]">Company Size</label>
                   <input 
                     type="text" 
                     id="companySize" 
                     placeholder="Enter company size"
-                    className="w-full px-5 py-3.5 rounded-xl bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl text-sm bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -93,33 +93,33 @@ export default function Contact() {
               {/* Row 2: Work Email & Company */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-xl font-bold leading-[150%] text-white">Work email</label>
+                  <label htmlFor="email" className="font-bold leading-[150%] text-[#0A3645]">Work email</label>
                   <input 
                     type="email" 
                     id="email" 
                     placeholder="Enter your work email"
-                    className="w-full px-5 py-3.5 rounded-xl bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl text-sm bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="company" className="text-xl font-bold leading-[150%] text-white">Company</label>
+                  <label htmlFor="company" className="font-bold leading-[150%] text-[#0A3645]">Company</label>
                   <input 
                     type="text" 
                     id="company" 
                     placeholder="Enter your company name"
-                    className="w-full px-5 py-3.5 rounded-xl bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl text-sm bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               {/* Message */}
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-xl font-bold leading-[150%] text-white">Tell us about your project</label>
+                <label htmlFor="message" className="font-bold leading-[150%] text-[#0A3645]">Tell us about your project</label>
                 <textarea 
                   id="message" 
                   rows={6}
                   placeholder="Enter your Message"
-                  className="w-full px-5 py-3.5 rounded-xl bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all resize-none"
+                  className="w-full px-5 py-3 rounded-xl text-sm bg-white text-slate-800 placeholder:text-[#49646DE8] border border-transparent focus:border-[#1986AB] focus:ring-2 focus:ring-[#1986AB]/20 focus:outline-none transition-all resize-none"
                 />
               </div>
 
@@ -127,7 +127,7 @@ export default function Contact() {
               <button 
                 type="submit"
                 // Using your exact base classes
-                className="group relative mt-6 w-full h-[64px] overflow-hidden rounded-[16px] border-2 border-[#1E5264] bg-transparent transition-all duration-300 active:scale-[0.99] hover:shadow-[0_0_10px_#1E5264]"
+                className="group relative mt-6 w-full h-[48px] overflow-hidden rounded-[16px] border-2 border-[#1E5264] bg-transparent transition-all duration-300 active:scale-[0.99] hover:shadow-[0_0_10px_#1E5264]"
               >
 
                 {/* THE FLOATING CLOUD ANIMATION */}
@@ -161,7 +161,7 @@ export default function Contact() {
                 />
 
                 {/* Text (On top) */}
-                <span className="relative z-20 text-lg font-bold text-white drop-shadow-md  transition-colors">
+                  <span className="relative z-20 text-sm font-bold text-[#ffffff] drop-shadow-md  transition-colors">
                     Send Request
                 </span>
               </button>

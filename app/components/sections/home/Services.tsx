@@ -12,27 +12,27 @@ const SERVICES = [
   {
     title: "Smart Buildings & FM",
     description: "Faster response. Lower costs. Healthier spaces.",
-    icon: <Building2 size={90} strokeWidth={1.3} />, 
+    icon: <Building2 size={80} strokeWidth={1.3} />, 
   },
   {
     title: "Education",
     description: "Healthy crops. Clear water. Less waste.",
-    icon: <GraduationCap size={90} strokeWidth={1.3} />,
+    icon: <GraduationCap size={80} strokeWidth={1.3} />,
   },
   {
     title: "Healthcare",
     description: "Safer environments. Better outcomes. Less hassle.",
-    icon: <HeartPulse size={90} strokeWidth={1.3} />,
+    icon: <HeartPulse size={80} strokeWidth={1.3} />,
   },
   {
     title: "Agriculture",
     description: "Healthy crops. Clear water. Less waste.",
-    icon: <Sprout size={90} strokeWidth={1.3} />,
+    icon: <Sprout size={80} strokeWidth={1.3} />,
   },
   {
     title: "Oil & Gas & Industrial",
     description: "Safer people. Higher uptime. Lower cost.",
-    icon: <HardHat size={90} strokeWidth={1.3} />,
+    icon: <HardHat size={80} strokeWidth={1.3} />,
   },
 ];
 
@@ -132,7 +132,7 @@ export default function Services() {
              sliderRef.current.scrollBy({ left: cardWidth, behavior: 'smooth' });
           }
         }
-      }, 5000); 
+      }, 3000); 
     }
 
     return () => clearInterval(interval);
@@ -189,12 +189,12 @@ export default function Services() {
           className="text-center max-w-3xl mb-20 flex flex-col items-center"
         >
           {/* Badge */}
-          <div className="flex items-center gap-2 text-[#0A3645] font-roboto mb-4">
-            <Settings size={18} className="text-[#1C9CBD]" /> 
+          <div className="flex items-center gap-2 text-[#0A3645] text-sm font-roboto mb-4">
+            <Settings size={16} className="text-[#1C9CBD]" /> 
             <span>Services</span>
           </div>
 
-          <h2 className="text-5xl lg:text-6xl font-lato font-bold bg-linear-90 from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text mb-6">
+          <h2 className="text-4xl lg:text-5xl font-lato font-bold bg-linear-90 from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text mb-6">
             IOT-Services
           </h2>
           
@@ -216,7 +216,7 @@ export default function Services() {
                   window.sessionStorage.setItem("restoreSectionId", "services");
                 }
               }}
-              className="group relative font-roboto inline-flex items-center gap-2 rounded-[10px] bg-[#F5FAFF] px-8 py-2.5 text-sm text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
+              className="group relative font-roboto inline-flex items-center gap-2 rounded-[10px] bg-[#F5FAFF] px-8 py-2.5 text-xs text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
             >
               Explore Solutions
               <ArrowRight
@@ -246,11 +246,11 @@ export default function Services() {
                 {service.icon}
               </div>
               
-              <h3 className="text-2xl font-medium leading-[150%] text-[#115E78] mb-3">
+              <h3 className="text-xl font-medium leading-[150%] text-[#115E78] mb-3">
                 {service.title}
               </h3>
               
-              <p className="text-[#177DA0] max-w-3xs font-medium">
+              <p className="text-[#177DA0] text-sm max-w-3xs font-medium">
                 {service.description}
               </p>
             </motion.div>

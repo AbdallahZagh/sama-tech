@@ -53,7 +53,7 @@ export default function EsgInsights() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-[#184D3C] text-transparent bg-clip-text mb-6">
+          <h2 className="text-3xl md:text-5xl pb-2 font-bold font-lato bg-linear-90 from-[#0A3645] to-[#184D3C] text-transparent bg-clip-text mb-6">
             IoT-Powered Carbon Insights
           </h2>
 

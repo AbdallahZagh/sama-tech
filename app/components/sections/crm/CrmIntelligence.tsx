@@ -41,7 +41,7 @@ export default function CrmIntelligence() {
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-4">
+          <h2 className="text-3xl md:text-5xl pb-2 font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-4">
             Intelligence at the Core
           </h2>
 

@@ -36,14 +36,14 @@ export default function ProductsHero() {
 
           {/* Main Headline */}
           <h1 
-            className="text-4xl font-lato md:text-6xl font-bold text-[#0A3645] mb-6"
+            className="text-3xl font-lato md:text-5xl font-bold text-[#0A3645] mb-4"
           >
             Give All You Need
           </h1>
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#768A91] max-w-5xl"
+            className="text-[#768A91] max-w-5xl"
           >
 Home / <span className="text-[#0A3645] font-bold underline font-roboto">Products</span> </p>
         </div>

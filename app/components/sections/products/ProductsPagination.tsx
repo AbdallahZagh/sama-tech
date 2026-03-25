@@ -1,34 +1,3 @@
-// 'use client';
-
-// import { ChevronRight } from 'lucide-react';
-
-// export default function ProductsPagination() {
-//   return (
-//     <div className="flex items-center justify-center gap-2 mt-8">
-        
-//         {/* Active Page (1) */}
-//         <button className="w-10 h-10 rounded-full bg-[#0A3645] text-white font-bold text-sm shadow-md transition-transform hover:scale-110 flex items-center justify-center">
-//             1
-//         </button>
-
-//         {/* Inactive Pages */}
-//         {[2, 3, 4, 5, 6, 7].map((num) => (
-//             <button 
-//                 key={num}
-//                 className="w-10 h-10 rounded-full bg-[#F1F5F9] text-slate-500 font-bold text-sm hover:bg-[#1C9CBD] hover:text-white transition-colors flex items-center justify-center"
-//             >
-//                 {num}
-//             </button>
-//         ))}
-
-//         {/* Next Button */}
-//         <button className="w-10 h-10 rounded-full bg-[#0A3645] text-white flex items-center justify-center hover:bg-[#1C9CBD] transition-colors ml-2 shadow-md hover:shadow-lg">
-//             <ChevronRight size={18} />
-//         </button>
-//     </div>
-//   );
-// }
-
 'use client';
 
 import { Play } from 'lucide-react';
@@ -61,9 +30,9 @@ export default function ProductsPagination({ currentPage, totalPages, onPageChan
       <button 
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
-        className="w-10 h-10 rounded-full bg-[#0A3645] text-white hover:text-[#0A3645] flex items-center justify-center hover:bg-[#0A3645]/25 transition-colors mr-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-7 h-7 rounded-full bg-[#0A3645] text-white hover:text-[#0A3645] flex items-center justify-center hover:bg-[#0A3645]/25 transition-colors mr-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <Play size={18} className="-rotate-180" fill='currentColor' />
+        <Play size={13} className="-rotate-180" fill='currentColor' />
       </button>
 
       {getPageNumbers().map((num, idx) => (
@@ -73,7 +42,7 @@ export default function ProductsPagination({ currentPage, totalPages, onPageChan
           <button 
             key={num}
             onClick={() => onPageChange(num)}
-            className={`w-13 h-13 rounded-full font-bold text-xl transition-colors flex items-center justify-center
+            className={`w-10 h-10 rounded-full font-bold transition-colors flex items-center justify-center
               ${currentPage === num 
                 ? 'bg-[#2C3E50] text-white drop-shadow-lg' 
                 : 'bg-[#115E78]/10 text-[#2C3E50] hover:bg-[#2C3E50]/25'
@@ -87,9 +56,9 @@ export default function ProductsPagination({ currentPage, totalPages, onPageChan
       <button 
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
-        className="w-10 h-10 rounded-full bg-[#0A3645] text-white hover:text-[#0A3645] flex items-center justify-center hover:bg-[#0A3645]/25 transition-colors mr-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-7 h-7  rounded-full bg-[#0A3645] text-white hover:text-[#0A3645] flex items-center justify-center hover:bg-[#0A3645]/25 transition-colors mr-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-                <Play size={18} className="" fill='currentColor' />
+                <Play size={13} className="" fill='currentColor' />
       </button>
     </div>
   );

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { ChevronDown, ArrowUpRight, Menu, X } from 'lucide-react';
+import { PRODUCTS } from '@/app/data/products';
 
 // --- 1. DATA STRUCTURE ---
 type MenuItem = {
@@ -95,13 +96,7 @@ const PRODUCT_VERTICALS = [
   { title: "Oil & Gas & Industrial", description: "Safer people. Higher uptime. Lower cost.", image: "/nav-imgs/oil-and-gas.png" },
 ];
 
-const FEATURED_PRODUCTS = [
-  { title: "Power Metter", image: "/nav-imgs/power-metter.png" },
-  { title: "Water Metter", image: "/nav-imgs/water-metter.png" },
-  { title: "Water leak detector", image: "/nav-imgs/sama-iaq.png" },
-  { title: "Sama IAQ Indoor", image: "/nav-imgs/sama-iaq.png" },
-  { title: "Sama AirGuard Pro", image: "/nav-imgs/sama-airguard.png" },
-];
+const FEATURED_PRODUCTS = PRODUCTS;
 
 export default function Navbar() {
   const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -109,6 +104,8 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileExpandedItem, setMobileExpandedItem] = useState<string | null>(null);
   const [indicatorX, setIndicatorX] = useState<number | null>(null);
+  const [productStartIndex, setProductStartIndex] = useState(0);
+  const VISIBLE_PRODUCT_COUNT = 6;
   const { scrollY } = useScroll();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const isOverlayActive = !!activeTab || isMobileMenuOpen;
@@ -169,8 +166,8 @@ export default function Navbar() {
         
         {/* LOGO */}
         <Link href="/" className="flex items-center gap-2 z-50 font-lato relative">
-          <Image src="/logo.png" alt="Sama.Tech" width={120} height={32} className="h-8 w-auto" priority />
-          <span className="text-lg font-medium leading-normal">Sama.Tech</span>
+          <Image src="/logo.png" alt="Sama.Tech" width={120} height={32} className="h-6 w-auto" priority />
+          <span className="font-medium leading-normal">Sama.Tech</span>
         </Link>
 
         {/* DESKTOP NAV */}
@@ -189,7 +186,7 @@ export default function Navbar() {
                     setActiveTab(null);
                   }
                 }}
-                className={`flex items-center gap-1 py-3 px-2  text-sm font-medium transition-colors relative z-10 ${
+                className={`flex items-center gap-1 py-1.5 px-2  text-xs font-medium transition-colors relative z-10 ${
                   activeTab === item.name ? "text-[#25426D]" : "hover:text-[#177B9D] text-[#25426D]"
                 }`}
               >
@@ -208,7 +205,7 @@ export default function Navbar() {
            <Link
              href="/contact"
              onClick={closeMenus}
-             className="bg-[#0A3645] font-lato text-white px-6 py-2.5 rounded-3xl text-sm font-bold hover:bg-[#0A3645]/95 transition-all hover:scale-105"
+             className="bg-[#0A3645] font-lato text-white px-6 py-2.5 rounded-3xl text-xs font-bold hover:bg-[#0A3645]/95 transition-all hover:scale-105"
            >
              Contact us
            </Link>
@@ -251,51 +248,9 @@ export default function Navbar() {
               {NAV_ITEMS.map((item) => {
                 if (item.name !== activeTab || !item.hasDropdown) return null;
 
-                // --- 1. SUSTAINABILITY LAYOUT (PRESERVED) ---
-                // if (item.name === "Sustainability solution") {
-                //   return (
-                //     <div key={item.name} className="flex flex-col lg:flex-row gap-6 max-h-[564px]">
-                //       {/* Left Featured Card */}
-                //       <div className="lg:w-[28%] relative overflow-hidden rounded-[40px] bg-[#0b232b]/80 p-8 text-white min-h-[500px] group shadow-2xl">
-                //         <Image src="/nav-imgs/sama-tech-sloution1.jpg" alt="Sama.Tech" width={1000} height={1000} className="absolute h-full object-cover w-full inset-0 bg-auto bg-center opacity-100 mix-blend-overlay transition-transform duration-700 group-hover:scale-110" />
-                //         <div className="relative z-10 space-y-6 py-28 px-5 felx justify-center items-center flex-col gap-2">
-                //           <h3 className="text-3xl font-bold leading-11 self-stretch font-lato">{item.featured?.title}</h3>
-                //           <p className="text-slate-200 text-lg font-medium leading-7 self-stretch font-roboto">{item.featured?.description}</p>
-                //         </div>
-                //       </div>
-
-                //       {/* Right Grid */}
-                //       <div className="lg:w-[72%] max-h-[600px] text-[#0A3645]">
-                //         <div className="grid grid-cols-1 md:grid-cols-7 grid-rows-1 md:grid-rows-7 gap-4 h-full">
-                //           {item.items?.map((subItem) => (
-                //             <Link
-                //               key={subItem.title}
-                //               href={subItem.href}
-                //               className={`${subItem.gridClass} group relative flex flex-col justify-between items-center py-8 px-7 overflow-hidden rounded-[48px] bg-[#ffffff]/80 transition-all duration-300 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 border border-transparent hover:border-slate-100`}
-                //             >
-                //               <div className="relative z-10 h-full flex flex-col justify-center items-start p-4 ">
-                //                 <h4 className="text-lg font-bold leading-7 transition-colors mb-2 font-lato">{subItem.title}</h4>
-                //                 <p className="max-w-sm text-left leading-6 font-medium font-roboto">{subItem.description}</p>
-                //               </div>
-                //               <div className="absolute -right-14 -top-10 opacity-70 group-hover:scale-105 transition-transform duration-500">
-                //                  <Image src={subItem.image} alt="Icon" width={200} height={100} className="h-42" priority />
-                //               </div>
-                //               <div className="relative z-10 self-end mt-4">
-                //                 <div className="absolute -bottom-3 right-0 w-10 h-10 rounded-full border border-slate-200 text-slate-400 flex items-center justify-center bg-white group-hover:bg-[#0A3645] group-hover:border-[#0A3645] group-hover:text-white transition-all duration-300">
-                //                   <ArrowUpRight size={18} />
-                //                 </div>
-                //               </div>
-                //             </Link>
-                //           ))}
-                //         </div>
-                //       </div>
-                //     </div>
-                //   );
-                // }
-
                 if (item.name === "Sustainability solution") {
                   return (
-                    <div key={item.name} className="flex flex-col lg:flex-row gap-6 w-full h-[550px]">
+                    <div key={item.name} className="flex flex-col lg:flex-row gap-6 w-full h-[425px]">
                       
                       {/* --- Left Featured Card --- */}
                       <div className="lg:w-[28%] relative overflow-hidden rounded-[32px] bg-[#0b232b]/70 p-8 text-white h-full group shadow-sm flex flex-col justify-center">
@@ -309,10 +264,10 @@ export default function Navbar() {
                         
                         {/* Content - Naturally stacked at the bottom */}
                         <div className="relative z-10 space-y-4 mb-4">
-                          <h3 className="text-3xl font-bold font-lato leading-tight">
+                          <h3 className="text-2xl font-bold font-lato leading-tight">
                             {item.featured?.title}
                           </h3>
-                          <p className="text-slate-300 text-lg font-medium font-roboto leading-relaxed">
+                          <p className="text-slate-300 font-medium font-roboto leading-relaxed">
                             {item.featured?.description}
                           </p>
                           
@@ -337,7 +292,7 @@ export default function Navbar() {
                             >
                               {/* Top Row: Title & Arrow Button */}
                               <div className="relative z-20 flex justify-center items-start flex-col gap-2 h-full w-full">
-                                <h4 className="text-lg font-bold text-[#0A3645] font-lato leading-tight max-w-[75%]">
+                                <h4 className="font-bold text-[#0A3645] font-lato leading-tight max-w-[75%]">
                                   {subItem.title}
                                 </h4>
                                 
@@ -348,10 +303,10 @@ export default function Navbar() {
                                     alt={subItem.title} 
                                     width={200} 
                                     height={100} 
-                                    className="object-cover h-36 opacity-90 drop-shadow-sm" 
+                                    className="object-cover h-28 opacity-90 drop-shadow-sm" 
                                  />
                               </div>
-                              <p className="relative z-20sm text-slate-500 font-roboto leading-snug max-w-[65%]">
+                              <p className="relative z-20 text-sm text-slate-500 font-roboto leading-snug max-w-[65%]">
                                 {subItem.description}
                               </p>
                               </div>
@@ -375,7 +330,7 @@ export default function Navbar() {
                 // --- 2. PRODUCTS LAYOUT (FIXED TO MATCH IMAGE EXACTLY) ---
                 if (item.name === "Products") {
                   return (
-                    <div key={item.name} className="flex flex-col gap-3 pb-4 max-h-[600px]">
+                    <div key={item.name} className="flex flex-col gap-3 pb-4 max-h-[500px]">
                       
                       {/* Top Section: Industry Verticals Grid */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -384,7 +339,7 @@ export default function Navbar() {
                             key={vertical.title}
                             href="#"
                             onClick={closeMenus}
-                            className={`group relative overflow-hidden rounded-[40px] border border-slate-100 p-8 transition-all duration-300 min-h-[100px] flex flex-col justify-between ${
+                            className={`group relative overflow-hidden rounded-[40px] border border-slate-100 p-5 transition-all duration-300 min-h-[100px] flex flex-col justify-between ${
                                 // Specific active style for first item as seen in screenshot (shadow + border)
                                 index === 0 
                                 ? "bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] border-slate-200" 
@@ -392,14 +347,14 @@ export default function Navbar() {
                             }`}
                           >
                             <div className="relative z-10 max-w-[65%]">
-                              <h4 className="font-bold text-[#0A3645] text-lg mb-2 font-lato">{vertical.title}</h4>
+                              <h4 className="font-bold text-[#0A3645] mb-2 font-lato">{vertical.title}</h4>
                               <p className="text-xs text-slate-500 leading-relaxed font-medium font-roboto">
                                 {vertical.description}
                               </p>
                             </div>
                             
                             {/* Illustration Placeholder (Right Side) */}
-                            <div className="absolute -right-10 -top-16  w-40 h-40">
+                            <div className="absolute -right-10 -top-16  w-36 h-36">
                                {/* This matches the 3D isometric graphic location */}
                                <div className="w-full h-full bg-gradient-to-br from-blue-50 to-slate-200/50 rounded-full opacity-60 group-hover:scale-110 transition-transform duration-500 blur-xl" />
                                <Image src={vertical.image} alt="icon" width={100} height={100} className="w-full absolute inset-0 m-auto object-contain opacity-80" />
@@ -412,11 +367,11 @@ export default function Navbar() {
                       <div className="pt-4">
                         <div className="flex items-end justify-between mb-6 px-2">
                           <div>
-                            <h3 className="text-2xl font-bold font-lato text-[#0A3645]">Sama-Tech Products</h3>
+                            <h3 className="text-lg font-bold font-lato text-[#0A3645]">Sama-Tech Products</h3>
                             <Link
                               href="/products"
                               onClick={closeMenus}
-                              className="inline-flex items-center gap-2 font-roboto text-sm font-bold text-slate-500 hover:text-[#0A3645] mt-2 transition-colors"
+                              className="inline-flex items-center gap-2 font-roboto text-xs font-bold text-slate-500 hover:text-[#0A3645] mt-2 transition-colors"
                             >
                               View All Products <ArrowUpRight size={16} />
                             </Link>
@@ -424,33 +379,52 @@ export default function Navbar() {
                           
                           {/* Navigation Arrows (Right Aligned) */}
                           <div className="flex items-center gap-3">
-                            <button className="w-10 h-10 rounded-full bg-slate-300/50 text-slate-600 flex items-center justify-center hover:bg-[#0A3645] hover:text-white transition-colors">
-                               <ChevronDown className="rotate-90" size={20} /> 
+                            <button
+                              type="button"
+                              onClick={() => setProductStartIndex((prev) => Math.max(prev - VISIBLE_PRODUCT_COUNT, 0))}
+                              className="w-8 h-8 rounded-full bg-slate-300/50 text-slate-600 flex items-center justify-center hover:bg-[#0A3645] hover:text-white transition-colors disabled:opacity-40 disabled:hover:bg-slate-300/50 disabled:hover:text-slate-600"
+                              disabled={productStartIndex === 0}
+                            >
+                              <ChevronDown className="rotate-90" size={16} /> 
                             </button>
-                            <button className="w-10 h-10 rounded-full bg-slate-300/50 text-slate-600 flex items-center justify-center hover:bg-[#0A3645] hover:text-white transition-colors">
-                               <ChevronDown className="-rotate-90" size={20} />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setProductStartIndex((prev) =>
+                                  prev + VISIBLE_PRODUCT_COUNT < FEATURED_PRODUCTS.length
+                                    ? prev + VISIBLE_PRODUCT_COUNT
+                                    : prev
+                                )
+                              }
+                              className="w-8 h-8 rounded-full bg-slate-300/50 text-slate-600 flex items-center justify-center hover:bg-[#0A3645] hover:text-white transition-colors disabled:opacity-40 disabled:hover:bg-slate-300/50 disabled:hover:text-slate-600"
+                              disabled={productStartIndex + VISIBLE_PRODUCT_COUNT >= FEATURED_PRODUCTS.length}
+                            >
+                              <ChevronDown className="-rotate-90" size={16} />
                             </button>
                           </div>
                         </div>
 
                         {/* Product Cards Row */}
-                        <div className="flex gap-8 overflow-x-auto pb-6 px-2 scrollbar-hide">
-                          {FEATURED_PRODUCTS.map((product, i) => (
+                        <div className="flex gap-4 pb-6 px-2">
+                          {FEATURED_PRODUCTS.slice(
+                            productStartIndex,
+                            productStartIndex + VISIBLE_PRODUCT_COUNT
+                          ).map((product) => (
                             <Link
-                              href={'/products/1'}
-                              key={i}
+                              href={product.link}
+                              key={product.id}
                               onClick={closeMenus}
-                              className="flex flex-col items-center gap-4 font-roboto group cursor-pointer min-w-[140px]"
+                              className="flex flex-col items-center gap-2.5 font-roboto group cursor-pointer min-w-[140px]"
                             >
                               {/* White Card Box */}
-                               <div className="w-[160px] h-[160px] bg-white rounded-[36px] shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex items-center justify-center p-6 transition-transform duration-300 group-hover:scale-90 border border-slate-50">
+                               <div className="w-[120px] h-[120px] bg-white rounded-4xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex items-center justify-center p-6 transition-transform duration-300 group-hover:scale-90 border border-slate-50">
                                   {/* Product Image Placeholder */}
                                   <div className="w-full h-full relative">
                                       <Image src={product.image} alt={product.title} fill className="object-contain " />
                                   </div>
                                </div>
                                {/* Text Below Card */}
-                               <span className="font-bold text-[#0A3645] text-sm tracking-wide">{product.title}</span>
+                               <span className="font-bold text-[#0A3645] text-xs tracking-wide">{product.title}</span>
                             </Link>
                           ))}
                         </div>

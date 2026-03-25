@@ -1,4 +1,4 @@
-import { LeafyGreen, Lock } from 'lucide-react'
+import { LeafyGreen } from 'lucide-react'
 import Image from 'next/image'
 
 
@@ -37,42 +37,28 @@ export const EsgHero = () => {
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center mb-24 gap-5">
             <div className='flex justify-center items-center gap-1.5 bg-[#FCFDFF] shadow-sm rounded-[100px] px-2.5 py-1'>
                 <LeafyGreen fill='#00CA4E' size={15} color='#50717D'/>
-                <p className='text-xs font-medium leading-5 tracking-tight'>30% fewer reporting errors</p>
+                <p className='text-[10px] font-medium leading-5 tracking-tight'>30% fewer reporting errors</p>
             </div>
 
           {/* Main Headline */}
           <h1 
-            className="text-[82px] font-lato md:text-6xl font-bold text-[#0A3645]"
+            className="text-3xl font-lato md:text-6xl font-bold text-[#0A3645]"
           >
             Measure Your Carbon Footprint. Start Reducing Today.
           </h1>
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#50717D]"
+            className="text-sm md:text-base text-[#50717D]"
           >
             Track, analyze, and reduce emissions across Scope 1, 2, and 3 with a smart carbon management 
              </p>
-             <button className='bg-[#0F2F25] hover:bg-[#0F2F25]/80 transition-all duration-200 text-white px-9 py-4 rounded-[10px] font-bold'>Get Started</button>
-        <div className='relative border border-white bg-[#FCFDFF] shadow-md w-full h-[600px] p-3.5 space-y-2 rounded-2xl'>
-            <div className='w-full h-8 flex justify-between items-center'>
-                <div className='flex items-center gap-2'>
-                    <div className='w-3 h-3 rounded-full bg-[#FF605C]'></div>
-                    <div className='w-3 h-3 rounded-full bg-[#FFBD44]'></div>
-                    <div className='w-3 h-3 rounded-full bg-[#00CA4E]'></div>
-                </div>
-                <div className='flex items-center gap-2 py-1.5 px-4 rounded-lg text-[#636363] border border-white bg-[#F6F6F6] shadow-sm'>
-                    <Lock size={12}/>
-                    <p className='text-[10px] font-medium leading-4' >Designed for GreenTech teams</p>
-                </div>
-
-                <div className='flex items-center gap-2 py-1.5 px-4 rounded-lg'>
-                </div>
-            </div>
+             <button className='bg-[#0F2F25] hover:bg-[#0F2F25]/80 transition-all duration-200 text-white px-8 py-3 rounded-[10px] font-bold'>Get Started</button>
+        <div className='relative w-full h-[600px] rounded-2xl'>
             <div className='w-full h-full'>
-            <Image src="/home-imgs/esg-platform.png" alt="Esg Hero Image" width={1000} height={1000} />
+            <Image src="/esg-imgs/esg-img.png" alt="Esg Hero Image" className='object-cover' width={1000} height={1000} />
             </div>
-            <div className='absolute z-50 top-96 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FEFEFF]'></div>
+            <div className='absolute z-50 top-60 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FEFEFF]'></div>
         </div>
         </div>
       </div>

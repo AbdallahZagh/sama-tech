@@ -115,23 +115,11 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, LayoutGrid, List as ListIcon, ArrowLeft, Heart, ShoppingCart, ChevronDown } from 'lucide-react';
+import { Search, LayoutGrid, List as ListIcon, ArrowLeft, ChevronDown } from 'lucide-react';
 import ProductsFilter from './ProductsFilter';
 import ProductCard from './ProductCard';
 import ProductsPagination from './ProductsPagination';
-
-// --- MOCK DATA GENERATOR ---
-const MOCK_PRODUCTS = Array.from({ length: 45 }).map((_, i) => ({
-  id: i,
-  title: i % 2 === 0 ? "Smart Power Meter 3000" : "Industrial IoT Gateway",
-  description: i % 2 === 0 
-    ? "High precision energy monitoring for complex industrial grids with real-time analytics." 
-    : "Robust gateway supporting LoRaWAN and NB-IoT for wide area coverage.",
-  price: Math.floor(Math.random() * 500) + 50,
-  category: i % 3 === 0 ? "Sensors" : i % 3 === 1 ? "Gateway" : "Controllers",
-  connectivity: i % 2 === 0 ? "LoRaWAN" : "Wi-Fi",
-  image: "/nav-imgs/power-metter.png"
-}));
+import { PRODUCTS } from '@/app/data/products';
 
 export default function ProductsSection() {
   // State
@@ -151,7 +139,7 @@ export default function ProductsSection() {
 
   // Filtering Logic
   const filteredProducts = useMemo(() => {
-    let result = [...MOCK_PRODUCTS];
+    let result = [...PRODUCTS];
 
     if (searchQuery) {
       result = result.filter(p => 
@@ -194,8 +182,8 @@ export default function ProductsSection() {
         
         {/* Top Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
-          <Link href="/" className="flex justify-center items-center gap-2 text-2xl font-roboto text-[#16324F] hover:text-[#16324F]/50 transition-colors self-start md:self-center">
-            <ArrowLeft size={30} className='bg-[#16324F]/10 rounded-lg p-1'/> Back Home
+          <Link href="/" className="flex justify-center items-center gap-2 text-xl font-roboto text-[#16324F] hover:text-[#16324F]/50 transition-colors self-start md:self-center">
+            <ArrowLeft size={25} className='bg-[#16324F]/10 rounded-lg p-1'/> Back Home
           </Link>
 
           <div className="flex justify-end items-center w-full md:w-auto gap-3">
@@ -208,18 +196,18 @@ export default function ProductsSection() {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-[#0A36451A] border border-[#0A3645] text-[#6B8A94] outline-none text-lg transition-all focus:ring-2 focus:ring-[#0A3645]/20"
+                className="w-full pl-10 pr-4 py-2 rounded-full bg-[#0A36451A] border border-[#0A3645] text-[#6B8A94] outline-none transition-all focus:ring-2 focus:ring-[#0A3645]/20"
               />
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
             </div>
 
-            <div className="hidden md:flex items-center gap-3 text-[#0A3645]">
+            {/* <div className="hidden md:flex items-center gap-3 text-[#0A3645]">
               <button className="hover:scale-110 transition"><Heart size={30} fill='#0A3645'/></button>
               <button className="hover:scale-110 transition relative">
                 <ShoppingCart size={30} fill='#0A3645'/>
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -234,7 +222,7 @@ export default function ProductsSection() {
           {/* Main Content */}
           <div className="lg:w-3/4">
             <div className="flex flex-col sm:flex-row items-center justify-between text-[#16324F] mb-6 gap-4">
-              <span className="font-bold text-xl">
+              <span className="font-bold text-lg">
                 Page {currentPage} of {totalPages}
                 {/* Showing {filteredProducts.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} - {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of {filteredProducts.length} */}
               </span>
@@ -242,7 +230,7 @@ export default function ProductsSection() {
               <div className="flex items-center gap-6">
                 {/* Sort Dropdown */}
                 <div className="relative">
-                  <button onClick={() => setIsSortOpen(!isSortOpen)} className="flex items-center gap-2 text-lg cursor-pointer hover:opacity-80">
+                  <button onClick={() => setIsSortOpen(!isSortOpen)} className="flex items-center gap-2 cursor-pointer hover:opacity-80">
                     <span className="text-[#0A3645]">Sort By:</span>
                     <div className="flex items-center gap-1 text-[#6B8A94]">
                       <span className="capitalize">{sortOption.replace('-', ' ')}</span>
@@ -267,10 +255,10 @@ export default function ProductsSection() {
                 {/* View Toggles */}
                 <div className="flex items-center gap-2">
                   <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-md transition-all ${viewMode === 'grid' ? 'text-[#1C9CBD]' : 'text-[#6B8A94] hover:text-[#1C9CBD]/50'}`}>
-                    <LayoutGrid size={24} fill={"currentColor"} />
+                    <LayoutGrid size={20} fill={"currentColor"} />
                   </button>
                   <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-md transition-all ${viewMode === 'list' ? 'text-[#1C9CBD]' : 'text-[#6B8A94] hover:text-[#1C9CBD]/50'}`}>
-                    <ListIcon size={24} />
+                    <ListIcon size={20} />
                   </button>
                 </div>
               </div>
@@ -284,7 +272,7 @@ export default function ProductsSection() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20 text-slate-400 text-xl">No products found.</div>
+              <div className="text-center py-20 text-slate-400 text-lg">No products found.</div>
             )}
 
             {/* Pagination */}

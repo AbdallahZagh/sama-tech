@@ -5,6 +5,7 @@ import CrmLifecycle from "../components/sections/crm/CrmLifecycle";
 import CrmOperationalModules from "../components/sections/crm/CrmOperationalModules";
 import CrmGovernance from "../components/sections/crm/CrmGovernance";
 import CrmIntelligence from "../components/sections/crm/CrmIntelligence";
+import CrmMeetingRooms from "../components/sections/crm/CrmMeetingRooms";
 
 export default function Esg() {
   return (
@@ -14,6 +15,7 @@ export default function Esg() {
         <CrmLifecycle/>
         <CrmOperationalModules/>
         <CrmGovernance/>
+        <CrmMeetingRooms/>
         <CrmIntelligence/>
     <section className="px-6">
        <CTA/>

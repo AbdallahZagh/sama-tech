@@ -7,6 +7,7 @@ const INDUSTRIES = [
   { name: "Education", icon: <GraduationCap size={28} /> },
   { name: "Agriculture", icon: <Sprout size={28} /> },
   { name: "Healthcare", icon: <HeartPulse size={28} /> },
+  { name: "Others", icon: <Building2 size={28} /> },
 ];
 
 export default function EsgIndustries() {
@@ -26,23 +27,23 @@ export default function EsgIndustries() {
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-[#184D3C] text-transparent bg-clip-text mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold font-lato bg-linear-90 from-[#0A3645] to-[#184D3C] text-transparent bg-clip-text mb-6">
             Built for Every Industry
           </h2>
 
           {/* Description */}
-          <p className="text-[#50717D] font-roboto text-sm md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#50717D] font-roboto text-sm md:text-base max-w-xl mx-auto leading-relaxed">
             Our modular IoT and carbon tracking platform adapts to the specific operational demands of your sector, providing actionable insights where they matter most.
           </p>
         </div>
 
 
-        {/* --- CARDS GRID --- */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        {/* --- CARDS (Flex Wrap) --- */}
+        <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
           {INDUSTRIES.map((industry, idx) => (
             <div 
               key={idx}
-              className="group flex flex-col items-center justify-center text-center bg-[#F6F6F6] rounded-[16px] p-10 shadow-xl border border-white hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              className="group flex flex-col items-center justify-center text-center w-full sm:w-1/2 lg:w-1/4 bg-[#F6F6F6] rounded-[16px] p-10 shadow-xl border border-white hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
               
               {/* Icon Container */}

@@ -25,8 +25,8 @@ export default function ContactFormSection() {
                 
                 {/* Block 1 */}
                 <div>
-                    <h3 className="text-[28px] font-lato font-semibold text-[#50717D] mb-4">Why contact us?</h3>
-                    <ul className="space-y-2 text-[#969696] text-lg">
+                    <h3 className="text-2xl font-lato font-semibold text-[#50717D] mb-4">Why contact us?</h3>
+                    <ul className="space-y-2 text-[#969696]">
                         <li className="flex items-center gap-2">• Expert IoT team</li>
                         <li className="flex items-center gap-2">• Tailored solutions</li>
                         <li className="flex items-center gap-2">• Fast response</li>
@@ -35,30 +35,30 @@ export default function ContactFormSection() {
 
                 {/* Block 2 */}
                 <div>
-                    <h3 className="text-[28px] font-lato font-semibold text-[#50717D] mb-4">Contact Information</h3>
-                    <p className="text-[#969696] text-lg mb-8">
+                    <h3 className="text-2xl font-lato font-semibold text-[#50717D] mb-4">Contact Information</h3>
+                    <p className="text-[#969696] mb-8">
                         Have questions about our IoT platform, devices, or smart solutions?<br/>
                         Our experts are ready to help you design, deploy, and scale with confidence.
                     </p>
 
-                    <div className="space-y-10">
+                    <div className="space-y-10 text-sm">
                         <div className="flex items-center gap-4 text-[#50717D]">
                             <div className="">
-                                <Phone size={24} />
+                                <Phone size={20} />
                             </div>
                             <span className="">+971 55 469 6736</span>
                         </div>
 
                         <div className="flex items-center gap-4 text-[#50717D]">
                             <div className="">
-                                <Mail size={21} />
+                                <Mail size={20} />
                             </div>
-                            <span className="]">info@sama-tech.ae</span>
+                            <span className="">info@sama-tech.ae</span>
                         </div>
 
                         <div className="flex items-center gap-4 text-[#50717D]">
                             <div className="">
-                                <MapPin size={21} />
+                                <MapPin size={20} />
                             </div>
                             <span className="">United Arab Emirates Dubai</span>
                         </div>
@@ -70,38 +70,38 @@ export default function ContactFormSection() {
 
         {/* --- RIGHT SIDE: FORM --- */}
         <div className="lg:w-[65%] rounded-[20px] font-roboto bg-[#E3E9F4] p-10 lg:p-14">
-            <h2 className="text-3xl font-bold font-lato text-[#0A3645] mb-8">Send Us a Message</h2>
+            <h2 className="text-2xl font-bold font-lato text-[#0A3645] mb-8">Send Us a Message</h2>
 
             <form className="space-y-6">
                 
                 {/* Row 1 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                        <label className="text-[20px] font-bold leading-8 text-[#0A3645]">First Name</label>
-                        <input type="text" placeholder="Enter your name" className="w-full px-5 py-3.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 text-lg leading-8" />
+                        <label className="font-bold leading-8 text-[#0A3645]">First Name</label>
+                        <input type="text" placeholder="Enter your name" className="w-full px-5 py-2.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 leading-8" />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-[20px] font-bold leading-8 text-[#0A3645]">Company Size</label>
-                        <input type="text" placeholder="Enter company size" className="w-full px-5 py-3.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 text-lg leading-8" />
+                        <label className="font-bold leading-8 text-[#0A3645]">Company Size</label>
+                        <input type="text" placeholder="Enter company size" className="w-full px-5 py-2.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 leading-8" />
                     </div>
                 </div>
 
                 {/* Row 2 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                        <label className="text-[20px] font-bold leading-8 text-[#0A3645]">Work email</label>
-                        <input type="email" placeholder="Enter your work email" className="w-full px-5 py-3.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 text-lg leading-8" />
+                        <label className="text-sm font-bold leading-8 text-[#0A3645]">Work email</label>
+                        <input type="email" placeholder="Enter your work email" className="w-full px-5 py-2.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 leading-8" />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-[20px] font-bold leading-8 text-[#0A3645]">Company</label>
-                        <input type="text" placeholder="Enter your company name" className="w-full px-5 py-3.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 text-lg leading-8" />
+                        <label className="text-sm font-bold leading-8 text-[#0A3645]">Company</label>
+                        <input type="text" placeholder="Enter your company name" className="w-full px-5 py-2.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 leading-8" />
                     </div>
                 </div>
 
                 {/* Text Area */}
                 <div className="space-y-2">
-                    <label className="text-[20px] font-bold leading-8 text-[#0A3645]">Tell us about your project</label>
-                    <textarea rows={5} placeholder="Enter your message" className="w-full px-5 py-3.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 text-lg leading-8 resize-none" />
+                    <label className="text-sm font-bold leading-8 text-[#0A3645]">Tell us about your project</label>
+                    <textarea rows={5} placeholder="Enter your message" className="w-full px-5 py-2.5 rounded-[10px] bg-[#FBFEFF]/80 border border-[#50717D]/80 focus:border-[#1C9CBD] focus:ring-1 focus:ring-[#1C9CBD] outline-none transition-all text-slate-600 placeholder:text-[#49646D]/90 leading-8 resize-none" />
                 </div>
 
                 {/* Bottom Actions */}
@@ -132,10 +132,10 @@ export default function ContactFormSection() {
 
       {/* --- The Paper Airplane --- */}
     </svg>
-      <Send size={60} absoluteStrokeWidth={true} className='text-[#9CA3AF] absolute right-0 bottom-0'/>
+      <Send size={50} absoluteStrokeWidth={true} className='text-[#9CA3AF] absolute -right-2.5 bottom-5'/>
                     </div>
 
-                    <button className="bg-[#234956] text-white px-20 py-3.5 rounded-[10px] font-bold hover:bg-[#234956]/90 transition-colors flex items-center gap-2 duration-300">
+                    <button className="bg-[#234956] text-white text-sm px-20 py-2.5 rounded-[10px] font-bold hover:bg-[#234956]/90 transition-colors flex items-center gap-2 duration-300">
                         Send message
                     </button>
                 </div>

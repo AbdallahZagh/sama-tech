@@ -69,18 +69,18 @@ export default function Platforms() {
         {/* Hero Content - Removed Framer Motion Entrance Animations here */}
         {/* We want this to be visible immediately so GSAP can fade the whole container in */}
         <div className="relative z-10 text-center px-6 md:px-52 mx-auto flex flex-col items-center">
-          <h1 className="text-5xl md:text-[88px] font-lato font-bold text-white mb-8">
+          <h1 className="text-4xl md:text-7xl font-lato font-bold text-white mb-8">
             Powering Intelligent Operations with IoT, CRM & ESG
           </h1>
           
-          <p className="text-white text-lg font-medium font-roboto mx-auto leading-relaxed opacity-90">
+          <p className="text-white font-medium font-roboto mx-auto leading-relaxed opacity-90">
             A next-generation platform that transforms data into actionable insights—connecting devices, customers, and sustainability goals.
           </p>
         </div>
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-32 left-1/2 -translate-x-1/2">
-           <div className="w-[26px] h-[42px] rounded-full border-2 border-white/30 flex justify-center p-2 box-content">
+           <div className="w-[22px] h-[38px] rounded-full border-2 border-white/30 flex justify-center p-2 box-content">
              <motion.div 
                animate={{ y: [0, 12, 0] }}
                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -113,20 +113,20 @@ export default function Platforms() {
               {/* TEXT SIDE */}
               <motion.div variants={textVariant} className="flex-1 flex flex-col items-start text-left">
                 <div className={`inline-flex items-center gap-2 font-roboto px-3 py-1 rounded-full border-t border-r border-t-[#1C9CBD] border-r-[#2AE29C] border-white/10 mb-6 `}>
-                  <span className="text-[#1C9CBD]"><Cpu size={20} /></span>
-                  <span className='bg-gradient-to-r from-[#1C9CBD] to-[#2AE29C] bg-clip-text text-transparent'>{platform.tag}</span>
+                  <span className="text-[#1C9CBD]"><Cpu size={16} /></span>
+                  <span className='text-xs bg-gradient-to-r from-[#1C9CBD] to-[#2AE29C] bg-clip-text text-transparent'>{platform.tag}</span>
                 </div>
 
-                <h2 className="text-3xl lg:text-5xl font-semibold font-lato text-[#90C8F5] mb-6">
+                <h2 className="text-3xl lg:text-4xl font-semibold font-lato text-[#90C8F5] mb-6">
                   {platform.title}
                 </h2>
                 
-                <p className="text-[#C5D2DC] text-xl font-roboto leading-relaxed mb-8">
+                <p className="text-[#C5D2DC] font-roboto leading-relaxed mb-8">
                   {platform.description}
                 </p>
 
                 <Link href={`/${platform.id}`} className="group relative px-6 py-2 rounded-xl border-2 border-transparent bg-clip-border bg-linear-180 from-[#ffffff]/60 via-[#1C9CBD]/60 to-[#ffffff]/60 shadow-[0_0_15px_#1C9CBD] transition-all flex items-center gap-2 overflow-hidden">
-                   <span className="relative z-10 text-white font-medium font-roboto">Asset Dashboard</span>
+                   <span className="relative z-10 text-white text-sm font-medium font-roboto">Asset Dashboard</span>
                    <ArrowRight size={18} className="relative z-10 text-white transition-transform group-hover:translate-x-1" />
                    <div className={`absolute inset-0 group-hover:opacity-20 bg-linear-90 from-[#DEF8FF]/40 via-[#1C9CBD]/40 to-[#DEF8FF]/40 transition-opacity duration-500`} />
                 </Link>

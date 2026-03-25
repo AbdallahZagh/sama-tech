@@ -45,22 +45,22 @@ export const CrmHero = () => {
 
           {/* Main Headline */}
           <h1 
-            className="text-6xl font-lato md:text-[82px] max-w-5xl font-bold text-[#0A3645]"
+            className="text-3xl font-lato md:text-5xl max-w-5xl font-bold text-[#0A3645]"
           >
             Unified Operational CRM for Government-Grade Workflows
           </h1>
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#50717D] max-w-5xl"
+            className="text-sm md:text-base text-[#50717D] max-w-5xl"
           >
 AI-assisted centralized platform managing meetings, bookings, transportation, suppliers, and compliance with full lifecycle control.</p>
-             <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-9 py-4 rounded-[10px] font-bold'>Get Started</button>
-        <div className='relative w-full h-[600px] p-3.5 space-y-2 mt-5 rounded-2xl'>
+             <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-8 py-3 rounded-[10px] font-bold'>Get Started</button>
+        <div className='relative w-full h-[600px] mt-5 rounded-2xl'>
             <div className='w-full h-full flex justify-center items-center'>
-            <Image src="/home-imgs/crm-platfom.png" alt="Esg Hero Image" width={1000} height={1000} />
+            <Image src="/crm-imgs/crm-img-1.png" alt="Esg Hero Image" width={1000} height={1000} />
             </div>
-            <div className='absolute z-50 top-96 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FFFFFF]'></div>
+            <div className='absolute z-50 top-60 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FFFFFF]'></div>
         </div>
         </div>
       </div>

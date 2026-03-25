@@ -41,7 +41,7 @@ export default function CrmGovernance() {
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-4">
+          <h2 className="text-3xl md:text-5xl pb-2 font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-4">
             Enterprise-Grade Governance
           </h2>
 
@@ -57,7 +57,7 @@ export default function CrmGovernance() {
           {GOVERNANCE_CARDS.map((card, idx) => (
             <div 
               key={idx}
-              className="group relative bg-linear-150 from-white/50 to-[#08D888]/5 rounded-[16px] p-8 lg:p-10 border border-[#FFFFFF]/10 flex flex-col sm:flex-row items-start gap-6 cursor-default overflow-hidden"
+              className="group relative bg-linear-150 from-white/50 from-60% to-[#08D888]/10 rounded-[16px] p-8 lg:p-10 border border-[#FFFFFF]/10 flex flex-col sm:flex-row items-start gap-6 cursor-default overflow-hidden"
             >
               
               {/* Green Icon Container */}
@@ -80,7 +80,11 @@ export default function CrmGovernance() {
         </div>
 
         {/* --- BOTTOM COMPLIANCE BANNER --- */}
-        <div className="w-full bg-linear-150 from-white/50 to-[#08D888]/5 rounded-[16px] p-8 lg:p-12 border-t border-b border-l border-r border-t-[#08D888] border-l-[#FFFFFF]/10 border-r-[#FFFFFF]/10 border-b-[#08D888] text-center">
+        <div className='relative'>
+          <div className='w-full h-px rounded-[16px] bg-linear-90 from-[#08D888]/0 via-[#08D888] to-[#08D888]/0 absolute top-0'/>
+          <div className='w-full h-px rounded-[16px] bg-linear-90 from-[#08D888]/0 via-[#08D888] to-[#08D888]/0 absolute bottom-0'/>
+
+        <div className="w-full bg-linear-150 from-white/50 from-60% to-[#08D888]/10 rounded-[16px] p-8 lg:p-12 text-center">
             
             <h3 className="text-xl md:text-2xl font-bold leading-7 font-lato text-[#0D4558] mb-3">
                 ISO 27001 Ready <span className="mx-2">•</span> 
@@ -92,6 +96,7 @@ export default function CrmGovernance() {
                 Designed to meet the highest standards of data protection, security, and operational excellence required by government entities and regulated industries
             </p>
             
+        </div> 
         </div>
 
       </div>

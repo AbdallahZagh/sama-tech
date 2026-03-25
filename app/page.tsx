@@ -10,6 +10,7 @@ import CRMSection from "./components/sections/home/CRMSection";
 import Contact from "./components/sections/home/Contact";
 import ZoomIntro from "./components/sections/home/ZoomIntro";
 import Platforms from "./components/sections/home/Platforms";
+import Certifications from "./components/sections/home/Certifications";
 
 export default function Home() {
   const pathname = usePathname();
@@ -69,6 +70,10 @@ export default function Home() {
           <ZoomIntro>
             <Platforms/>
           </ZoomIntro>
+
+          <section id="certifications">
+        <Certifications />
+      </section>
 
       <section id="contact">
           <Contact />

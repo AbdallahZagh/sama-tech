@@ -42,7 +42,7 @@ export default function EsgProcess() {
             <span className='text-[#035220]'>Process</span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold font-lato bg-linear-90 from-[#0A3645] to-[#184D3C] text-transparent bg-clip-text mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold font-lato bg-linear-90 from-[#0A3645] to-[#184D3C] text-transparent bg-clip-text mb-6">
             How Sama Carbon Footprint Works
           </h2>
 

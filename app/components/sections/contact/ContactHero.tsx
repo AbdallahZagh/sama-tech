@@ -40,7 +40,7 @@ export default function ContactHero() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="px-10 py-2 rounded-full bg-[#25426D] text-white font-bold mb-6 -rotate-15"
+            className="px-10 py-2 rounded-full bg-[#25426D] text-sm text-white font-bold mb-6 -rotate-15"
           >
             Contact us
           </motion.div>
@@ -50,7 +50,7 @@ export default function ContactHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl font-lato md:text-6xl font-bold text-[#0A3645] mb-6"
+            className="text-3xl font-lato md:text-5xl font-bold text-[#0A3645] mb-6"
           >
             Let’s Build Smarter Solutions Together
           </motion.h1>
@@ -60,7 +60,7 @@ export default function ContactHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg max-w-5xl"
+            className=" max-w-5xl"
           >
 Design secure, scalable, and sustainable IoT solutions tailored to your business needs.          </motion.p>
         </div>

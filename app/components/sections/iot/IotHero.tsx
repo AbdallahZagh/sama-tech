@@ -32,34 +32,34 @@ export const IotHero = () => {
       <div className="relative z-10">
         
         {/* --- 1. PAGE HEADER --- */}
-        <div className="max-w-6xl mx-auto flex flex-col items-center text-center mb-24 gap-5">
-            <div className='flex justify-center items-center gap-1.5 bg-[#99B2FE]/20 shadow-sm rounded-[100px] px-2.5 py-1'>
+        <div className="max-w-5xl mx-auto flex flex-col items-center text-center mb-24 gap-5">
+            <div className='flex justify-center items-center gap-1 bg-[#99B2FE]/20 shadow-sm rounded-[100px] px-2.5 py-1'>
                 {/* <LeafyGreen fill='#00CA4E' size={15} color='#50717D'/> */}
                 <div className='w-4 h-full relative'>
-                <div className='relative w-4 h-4 rounded-full bg-[#196E8B]/40 blur-xs'></div>
-                    <div className='absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-[#196E8B]'></div>
+                <div className='relative w-3 h-3 rounded-full bg-[#196E8B]/40 blur-xs'></div>
+                    <div className='absolute top-px left-1 w-2.5 h-2.5 rounded-full bg-[#196E8B]'></div>
                 </div>
-                <p className='text-xs font-medium leading-5 tracking-tight'>IOT Solution</p>
+                <p className='text-[10px] font-medium leading-5 tracking-tight'>IOT Solution</p>
             </div>
 
           {/* Main Headline */}
           <h1 
-            className="text-5xl font-lato md:text-[82px] font-bold text-[#0A3645]"
+            className="text-3xl font-lato md:text-5xl font-bold text-[#0A3645]"
           >
             Empowering Smart Solutions with IoT Integration
           </h1>
 
           {/* Subtitle */}
           <p 
-            className="text-lg text-[#50717D] md:text-2xl"
+            className="text-[#50717D]"
           >
 Real-time monitoring, predictive analytics, and seamless device management at your fingertips. Connect, analyze, and optimize your operations with enterprise-grade IoT infrastructure             </p>
-             <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-9 py-4 rounded-[10px] font-bold'>Get Started</button>
+             <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-8 py-3 rounded-[10px] text-sm font-bold'>Get Started</button>
              <div className='relative w-full h-[600px] p-3.5 space-y-2 mt-5 rounded-2xl'>
             <div className='w-full h-full flex justify-center items-center'>
-            <Image src="/home-imgs/iot-platform.png" alt="Esg Hero Image" width={1000} height={1000} />
+            <Image src="/iot-imgs/iot-img.png" alt="Esg Hero Image" width={1000} height={1000} />
             </div>
-            <div className='absolute z-50 top-96 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FEFEFF]'></div>
+            <div className='absolute z-50 top-72 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FEFEFF]'></div>
         </div>
         </div>
       </div>

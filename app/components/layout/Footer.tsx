@@ -36,7 +36,7 @@ export default function Footer() {
         <div className='w-full h-64 mt-5 bg-linear-to-b from-[#bbd9f9] from-0% via-transparent via-15% to-transparent'></div>
       </div>
 
-      <div className="px-52 z-50 relative">
+      <div className="px-36 z-50 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
           
           {/* 1. LOGO & MISSION (Spans 4 columns) */}
@@ -54,7 +54,7 @@ export default function Footer() {
                </div>
             </Link>
             
-            <p className="text-slate-500 font-lato text-lg leading-7 max-w-sm">
+            <p className="text-slate-500 font-lato leading-7 max-w-sm">
               At JSR AL SAMA, we understand the critical role that technology plays in today&apos;s business environment
             </p>
 
@@ -77,11 +77,11 @@ export default function Footer() {
 
           {/* 2. LINKS COLUMNS (Spans 2 columns each) */}
           <div className="lg:col-span-2">
-            <h3 className="text-xl font-extrabold mb-6 font-lato">Product</h3>
+            <h3 className="font-extrabold mb-6 font-lato">Product</h3>
             <ul className="flex flex-col gap-4 font-roboto">
               {FOOTER_LINKS.product.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-lg text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
+                  <Link href={link.href} className="text-sm text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -90,11 +90,11 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="ftext-xl font-extrabold mb-6 font-lato">Company</h3>
+            <h3 className="font-extrabold mb-6 font-lato">Company</h3>
             <ul className="flex flex-col gap-4 font-roboto">
               {FOOTER_LINKS.company.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-lg text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
+                  <Link href={link.href} className="text-sm text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -103,11 +103,11 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-xl font-extrabold mb-6 font-lato">Support</h3>
+            <h3 className="font-extrabold mb-6 font-lato">Support</h3>
             <ul className="flex flex-col gap-4 font-roboto">
               {FOOTER_LINKS.support.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-lg text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
+                  <Link href={link.href} className="text-sm text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -117,25 +117,25 @@ export default function Footer() {
 
           {/* 3. CONTACT INFO (Spans 2 columns) */}
           <div className="lg:col-span-2">
-            <h3 className="text-xl font-extrabold mb-6 font-lato">Contacts us</h3>
+            <h3 className="font-extrabold mb-6 font-lato">Contacts us</h3>
             <ul className="flex flex-col gap-4 font-roboto">
               <li>
-                <a href="mailto:info@sama-tech.ae" className="group flex items-center gap-3 text-lg text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
-                  <Mail size={22} className="text-slate-400 group-hover:text-[#0A3645]" />
+                <a href="mailto:info@sama-tech.ae" className="group flex items-center gap-3 text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
+                  <Mail size={18} className="text-sm text-slate-400 group-hover:text-[#0A3645]" />
                   <span>info@sama-tech.ae</span>
                 </a>
               </li>
               <li>
-                <a href="tel:+971554696736" className="group flex items-center gap-3 text-lg text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
-                  <Phone size={22} className="text-slate-400 group-hover:text-[#0A3645]" />
+                <a href="tel:+971554696736" className="group flex items-center gap-3 text-[#196E8B] hover:text-[#0A3645] hover:underline transition-colors">
+                  <Phone size={18} className="text-sm text-slate-400 group-hover:text-[#0A3645]" />
                   <span>+971 55 469 6736</span>
                 </a>
               </li>
               <li>
-                <div className="flex items-start gap-3 text-lg text-[#196E8B] transition-colors">
-                  <MapPin size={22} className="text-slate-400 mt-1 shrink-0" />
+                <div className="flex items-start gap-3 text-[#196E8B] transition-colors">
+                  <MapPin size={18} className="text-sm text-slate-400 mt-1 shrink-0" />
                   <span>United Arab Emirates Dubai</span>
-                </div>
+                </div>  
               </li>
             </ul>
           </div>

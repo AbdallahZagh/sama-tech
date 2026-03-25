@@ -84,16 +84,16 @@ export default function CRMSection() {
           variants={fadeInUp}
           className="text-center mb-16 flex flex-col items-center relative z-10"
         >
-          <div className="flex items-center gap-2 font-roboto text-[#0A3645] mb-4">
-            <Settings size={20} className="text-[#1C9CBD]" /> 
+          <div className="flex items-center gap-2 font-roboto text-[#0A3645] text-sm mb-4">
+            <Settings size={16} className="text-[#1C9CBD]" /> 
             <span className="">Services</span>
           </div>
 
-          <h2 className="text-4xl lg:text-6xl font-bold pb-1 font-lato bg-linear-90 from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text mb-6">
+          <h2 className="text-4xl lg:text-5xl font-bold pb-1 font-lato bg-linear-90 from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text mb-6">
             Customer Relationship Management (CRM)
           </h2>
           
-          <p className="text-[#50717D] text-sm md:text-base font-roboto mb-5 text-center">
+          <p className="text-[#50717D] text-sm font-roboto mb-5 text-center">
             Our MRC CRM System is designed to transform the way you manage customers, resources, and operations. With complete digital automation and real-time optimization, it ensures transparency, efficiency, and a seamless experience for all users.
           </p>
 
@@ -110,7 +110,7 @@ export default function CRMSection() {
                   window.sessionStorage.setItem("restoreSectionId", "crm");
                 }
               }}
-              className="group font-roboto relative inline-flex items-center gap-2 rounded-[10px] bg-[#F5FAFF] px-8 py-2.5 text-sm text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
+              className="group font-roboto relative inline-flex items-center gap-2 rounded-[10px] bg-[#F5FAFF] px-8 py-2.5 text-xs text-[#0A3645] transition-all hover:text-white hover:bg-[#0A3645]"
             >
               Explore CRM
               <ArrowRight
@@ -158,8 +158,8 @@ export default function CRMSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-[#50717D] text-center">{feature.title}</h3>
-                  <p className="text-[#0A3645] text-2xl font-semibold text-center max-w-md">
+                  <h3 className="text-[#50717D] text-center text-sm">{feature.title}</h3>
+                  <p className="text-[#0A3645] text-xl font-semibold text-center max-w-md">
                     {feature.description}
                   </p>
                 </div>

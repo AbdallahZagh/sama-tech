@@ -15,7 +15,7 @@ async function getProductData() {
                 title: "External Probe Capability",
                 description: "Extend your monitoring reach with our precision external probe. Perfect for monitoring inside ducts, freezers, or hard-to-reach areas while keeping the main unit accessible.",
                 features: ["2-meter flexible cable", "Waterproof sensor tip", "High-precision temperature & humidity", "Plug-and-play connection"],
-                images: ["/nav-imgs/power-metter.png", "/nav-imgs/power-metter.png", "/nav-imgs/power-metter.png", "/nav-imgs/power-metter.png", "/nav-imgs/power-metter.png", "/nav-imgs/power-metter.png"]
+                images: ["/products-imgs/sama-air-guard-pro/img-1.png", "/products-imgs/sama-air-guard-pro/img-2.png", "/products-imgs/sama-air-guard-pro/img-3.png"]
             },
             monitoring: {
                 title: "Precision Monitoring",
@@ -31,41 +31,45 @@ async function getProductData() {
                 ]
             },
             rating: {
-                title: "Smart Rating System",
-                description: "Instant visual feedback on air quality with our standardized AQI rating system.",
+                title: "Intelligent Energy Analysis System",
+                description: "The device analyzes power consumption patterns to provide insights into energy usage efficiency, helping you optimize operations and reduce costs.",
+                paragraph: "The Sama-AirGuard Pro uses advanced sensor fusion to calculate an aggregate Air Quality Index (AQI) in real-time. Visual indicators on the device and dashboard allow for immediate assessment of environmental safety.",
                 score: 32,
                 levels: [
-                    { label: "Good", description: "The air quality is good.", range: "0 - 50 AQI", color: "text-[#34D399]", bgColor: "bg-[#10B981] shadow-[#10B981]" },
-                    { label: "Moderate", description: "The air quality is moderate.", range: "51 - 100 AQI", color: "text-[#EAB308]", bgColor: "bg-[#EAB308] shadow-[#EAB308]" },
-                    { label: "Unhealthy", description: "The air quality is unhealthy.", range: "101 - 150 AQI", color: "text-[#F97316]", bgColor: "bg-[#F97316] shadow-[#F97316]" },
-                    { label: "Hazardous", description: "The air quality is hazardous.", range: "> 150 AQI", color: "text-[#EF4444]", bgColor: "bg-[#EF4444] shadow-[#EF4444]" }
+                    { label: "🌿 Fresh & Comfortable", description: "Optimal air quality detected. Environment is healthy.", textColor: "text-[#0AF0A4]", color: "bg-[#0AF0A4] shadow-[#0AF0A4]", bgColor: "bg-[#0AF0A4]/5 border border-[#0AF0A4]" },
+                    { label: "🙂 Comfortable", description: "Good conditions. No immediate action required.", textColor: "text-[#10B981]", color: "bg-[#10B981] shadow-[#10B981]", bgColor: "bg-[#10B981]/5 border border-[#10B981]" },
+                    { label: "😐 Moderate", description: "Air quality is acceptable for most inhabitants.", textColor: "text-[#EAB308]", color: "bg-[#EAB308] shadow-[#EAB308]", bgColor: "bg-[#EAB308]/5 border border-[#EAB308]" },
+                    { label: "⚠️ Needs Ventilation", description: "Consider opening windows or increasing air flow.", textColor: "text-[#F97316]", color: "bg-[#F97316] shadow-[#F97316]", bgColor: "bg-[#F97316]/5 border border-[#F97316]" },
+                    { label: "🚨 Unhealthy", description: "Poor air quality. Immediate action recommended.", textColor: "text-[#EF4444]", color: "bg-[#EF4444] shadow-[#EF4444]", bgColor: "bg-[#EF4444]/5 border border-[#EF4444]" }
                 ]
             },
             functionalities: {
                 title: "Smart Functionalities",
                 items: [
                     { title: "Real-Time Alerts", desc: "Instant notifications via SMS, email, or app when thresholds are breached.", icon: "bell" },
-                    { title: "Data Logging", desc: "Secure cloud storage with 2-year history.", icon: "database" },
-                    { title: "Scheduled Reports", desc: "Automated PDF reports daily or weekly.", icon: "calendar" },
-                    { title: "Remote Monitoring", desc: "Access data from anywhere.", icon: "layers" },
-                    { title: "API Integration", desc: "Seamless REST API integration.", icon: "code" },
-                    { title: "Multi-User Access", desc: "Role-based access control.", icon: "phone" }
+                    { title: "Data Logging", desc: "Secure cloud storage with historical data access for compliance reporting.", icon: "database" },
+                    { title: "Scheduled Reports", desc: "Automated PDF reports delivered to your inbox daily, weekly, or monthly.", icon: "calendar" },
+                    { title: "Remote Monitoring", desc: "Manage hundreds of devices across different floors and buildings from one view.", icon: "layers" },
+                    { title: "API Integration", desc: "Restful API access to integrate sensor data with your existing BMS or HVAC systems.", icon: "code" },
+                    { title: "Mobile App", desc: "Monitor on the go with our native Android applications and iOS.", icon: "phone" }
                 ]
             },
             dashboard: {
                 title: "Sama-IoT Dashboard",
-                image: "/home-imgs/iot-platform.png"
+                description: "Seamless integration with our powerful cloud platform for centralized management.",
+                image: "/products-imgs/sama-air-guard-pro/dashboard-img.png"
             },
             specs: {
                 title: "Technical Specifications",
                 rows: [
-                    { label: "Solution", value: "Indoor Air Quality Monitoring" },
-                    { label: "Product Name", value: "Sama-Air Guard Pro" },
-                    { label: "Connectivity", value: "Wi-Fi (2.4GHz) / LoRaWAN / NB-IoT" },
-                    { label: "Power Source", value: "5V DC Adapter / Optional Battery" },
-                    { label: "Application", value: "Smart Buildings, Hospitals, Industrial" },
-                    { label: "Sensor Tech", value: "Laser Scattering, NDIR, Electrochemical" },
-                    { label: "Coverage", value: "Up to 1000 sq ft" }
+                    { label: "Device Type", value: "Multi-Gas & Indoor Air Quality Monitoring Station" },
+                    { label: "Power Supply", value: "Internal 5V DC" },
+                    { label: "Internal Interface", value: "UART + conversion to Sama-IoT protocols" },
+                    { label: "Connectivity", value: "MQTT / HTTP via Gateway, WiFi" },
+                    { label: "Operation Mode", value: "Continuous 24/7" },
+                    { label: "Mounting", value: "Wall or Ceiling" },
+                    { label: "Commissioning", value: "Plug & Play – Ready instantly" },
+                    { label: "Design Life", value: "Long-term indoor industrial operat" }
                 ]
             },
             whyChoose: {
@@ -82,7 +86,7 @@ async function getProductData() {
     };
 }
       
-export default async function ProductPage() {
+export default async function samaAirGuardProPage() {
     const product = await getProductData();
 
     return (

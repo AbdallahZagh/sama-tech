@@ -7,42 +7,42 @@ const LIFECYCLE_STEPS = [
     id: 1,
     title: "Pending",
     desc: "Initial state",
-    icon: <Hourglass size={35} strokeWidth={2} fill='currentColor' />,
+    icon: <Hourglass size={30} strokeWidth={2} fill='currentColor' />,
     bgColor: "bg-[#D7E01E]/50", // Yellow-green
   },
   {
     id: 2,
     title: "Sent",
     desc: "Dispatched",
-    icon: <Send size={35} strokeWidth={2.5} />,
+    icon: <Send size={30} strokeWidth={2.5} />,
     bgColor: "bg-[#007D2E]/50", // Green
   },
   {
     id: 3,
     title: "Replied",
     desc: "Response received",
-    icon: <Reply size={35} strokeWidth={2.5} />,
+    icon: <Reply size={30} strokeWidth={2.5} />,
     bgColor: "bg-[#0050D4]/50", // Blue
   },
   {
     id: 4,
     title: "Approved",
     desc: "Authorization granted",
-    icon: <ThumbsUp size={35} strokeWidth={2.5} />,
+    icon: <ThumbsUp size={30} strokeWidth={2.5} />,
     bgColor: "bg-[#486581]/50", // Gray
   },
   {
     id: 5,
     title: "Active",
     desc: "In execution",
-    icon: <CircleDot size={35} strokeWidth={2.5} />,
+    icon: <CircleDot size={30} strokeWidth={2.5} />,
     bgColor: "bg-[#22C55E]/50", // Light Mint Green
   },
   {
     id: 6,
     title: "Completed",
     desc: "Finished",
-    icon: <BadgeCheck size={35} strokeWidth={2.5} />,
+    icon: <BadgeCheck size={30} strokeWidth={2.5} />,
     bgColor: "bg-[#2563EB]/50", // Light Blue
   }
 ];
@@ -62,7 +62,7 @@ export default function CrmLifecycle() {
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl md:text-[56px] font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold font-lato bg-linear-90 from-[#0A3645] to-60% to-[#1986AB] bg-clip-text text-transparent mb-4">
             Full Lifecycle Control
           </h2>
 
@@ -84,7 +84,7 @@ export default function CrmLifecycle() {
                         {/* Step Card */}
                         <div className="flex flex-col items-center group cursor-default">
                             {/* Colored Icon Box */}
-                            <div className={`w-20 h-20 rounded-[16px] ${step.bgColor} text-white flex items-center justify-center mb-5 shadow-sm`}>
+                            <div className={`w-18 h-18 rounded-[16px] ${step.bgColor} text-white flex items-center justify-center mb-5 shadow-sm`}>
                                 {step.icon}
                             </div>
                             
@@ -99,7 +99,7 @@ export default function CrmLifecycle() {
 
                         {/* Arrow (Don't show after the last element) */}
                         {idx !== LIFECYCLE_STEPS.length - 1 && (
-                            <div className="px-4 lg:px-8 ml-10 mt-[-25px]">
+                            <div className="px-4 lg:px-8 ml-3 -mt-20">
                                 <ArrowRight size={30} strokeWidth={2} />
                             </div>
                         )}

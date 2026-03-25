@@ -5,10 +5,10 @@ import { Activity } from 'lucide-react';
 interface HeaderProps {
   title: string;
   description: string;
-  features: string[]; 
+  features?: string[]; 
 }
 
-export default function ProductHeader({ title, description, features }: HeaderProps) {
+export default function ProductHeader({ title, description, features = [] }: HeaderProps) {
   return (
     // Added pt-32 to push content down below your fixed navbar
     <section className="relative w-full pt-40 pb-20 overflow-hidden">
@@ -42,7 +42,7 @@ export default function ProductHeader({ title, description, features }: HeaderPr
                 {title}
             </h1>
             
-            <p className="text-[#50717D] text-lg leading-relaxed font-roboto max-w-2xl mx-auto">
+            <p className="text-[#50717D] leading-relaxed font-roboto max-w-5xl mx-auto">
                 {description}
             </p>
 
@@ -52,10 +52,10 @@ export default function ProductHeader({ title, description, features }: HeaderPr
                     <div key={index} className="flex items-center gap-3">
                          {/* Icon Logic: You can map specific icons to keywords if needed, 
                              for now I'm cycling them for the demo */}
-                        {feature == 'Real-Time Monitoring' ? <Activity size={20} color='#2AE29C'/> :<div className="p-2 bg-[#196E8B] rounded-full text-white shadow-md">
+                        {feature == 'Real-Time Monitoring' ? <Activity size={20} color='#2AE29C'/> :<div className="p-1.5 bg-[#196E8B] rounded-full text-white shadow-md">
                         </div>}
                         
-                        <span className="text-[#16324F] font-bold text-sm md:text-base">
+                        <span className="text-[#16324F] font-bold text-sm">
                             {feature}
                         </span>
 

@@ -145,7 +145,7 @@
 'use client';
 
 import { useState, type Dispatch, type SetStateAction } from 'react';
-import { ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 
 type ProductsFilterState = {
   categories: string[];
@@ -179,21 +179,13 @@ export default function ProductsFilter({ filters, setFilters }: ProductsFilterPr
     });
   };
 
-  const handlePriceChange = (type: 'minPrice' | 'maxPrice', action: 'inc' | 'dec') => {
-    setFilters(prev => {
-      const val = Number(prev[type] || 0);
-      const newVal = action === 'inc' ? val + 10 : Math.max(0, val - 10);
-      return { ...prev, [type]: newVal };
-    });
-  };
-
   return (
     <div className="w-full bg-white font-roboto rounded-2xl p-6 space-y-7 h-fit">
       <div className="flex items-center justify-between">
-        <span className="font-bold font-lato text-lg text-[#0A3645]">FILTERS:</span>
+        <span className="font-bold font-lato text-[#0A3645]">FILTERS:</span>
         <button 
           onClick={() => setFilters({ categories: [], connectivity: [], minPrice: '', maxPrice: '' })}
-          className="text-xs font-bold text-[#2C3E50] bg-[#115E78]/10 hover:bg-[#115E78] hover:text-white py-2.5 px-4.5 rounded-full transition-colors"
+          className="text-xs font-bold text-[#2C3E50] bg-[#115E78]/10 hover:bg-[#115E78] hover:text-white py-1.5 px-3 rounded-full transition-colors"
         >
           Clear All
         </button>
@@ -203,7 +195,7 @@ export default function ProductsFilter({ filters, setFilters }: ProductsFilterPr
       {FILTER_CONFIG.map((section, idx) => (
         <div key={section.id}>
           <button onClick={() => toggleSection(idx)} className="flex items-center justify-between w-full font-lato mb-3 group">
-            <span className="font-bold text-[#16324F] group-hover:text-[#1C9CBD] transition-colors">{section.name}</span>
+            <span className="font-bold text-sm text-[#16324F] group-hover:text-[#1C9CBD] transition-colors">{section.name}</span>
             {openSections.includes(idx) ? <ChevronUp size={16} className="text-[#1C9CBD]"/> : <ChevronDown size={16} className="text-slate-400"/>}
           </button>
 
@@ -216,11 +208,11 @@ export default function ProductsFilter({ filters, setFilters }: ProductsFilterPr
                       type="checkbox" 
                       checked={filters[section.id].includes(option)}
                       onChange={() => handleCheckboxChange(section.id, option)}
-                      className="peer w-4 h-4 border-2 border-slate-300 rounded checked:bg-[#1C9CBD] checked:border-[#1C9CBD] appearance-none transition-all" 
+                      className="peer w-3.5 h-3.5 border-2 border-slate-300 rounded checked:bg-[#1C9CBD] checked:border-[#1C9CBD] appearance-none transition-all" 
                     />
                     <ChevronDown className="absolute w-3 h-3 text-white hidden peer-checked:block pointer-events-none left-0.5 rotate-0" />
                   </div>
-                  <span className={`text-sm transition-colors ${filters[section.id].includes(option) ? 'text-[#0A3645] font-bold' : 'text-[#50717D]'}`}>
+                  <span className={`text-xs transition-colors ${filters[section.id].includes(option) ? 'text-[#0A3645] font-bold' : 'text-[#50717D]'}`}>
                     {option}
                   </span>
                 </label>
@@ -231,8 +223,8 @@ export default function ProductsFilter({ filters, setFilters }: ProductsFilterPr
         </div>
       ))}
 
-      <div className="space-y-3">
-        <span className="font-bold text-[#16324F] block font-lato text-lg">Price Range (USD)</span>
+      {/* <div className="space-y-3">
+        <span className="font-bold text-[#16324F] block font-lato">Price Range (USD)</span>
         <div className="flex items-center gap-4">
           {(['minPrice', 'maxPrice'] as const).map((type) => (
             <div key={type} className="relative flex items-center w-full border border-[#C4C4C4] rounded-[5px] px-2 py-2.5">
@@ -248,7 +240,7 @@ export default function ProductsFilter({ filters, setFilters }: ProductsFilterPr
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
