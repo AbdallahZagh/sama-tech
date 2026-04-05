@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export const IotHero = () => {
   return (
-    <section className="relative w-full  font-roboto pt-40 pb-12 overflow-hidden text-[#0A3645] bg-linear-180 from-[#EFF4FF] to-[#FEFEFF]">
+    <section className="relative w-full  font-roboto pt-40 overflow-hidden text-[#0A3645] bg-linear-180 from-[#EFF4FF] from- via-[#FEFEFF] to-[#FEFEFF]">
       
      {/* --- BACKGROUND DECORATION (LAYER 0) --- */}
       {/* These elements are absolutely positioned and have z-0 to sit behind everything */}
@@ -56,7 +56,7 @@ export const IotHero = () => {
 Real-time monitoring, predictive analytics, and seamless device management at your fingertips. Connect, analyze, and optimize your operations with enterprise-grade IoT infrastructure             </p>
              <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-8 py-3 rounded-[10px] text-sm font-bold'>Get Started</button>
              <div className='relative w-full h-[600px] p-3.5 space-y-2 mt-5 rounded-2xl'>
-            <div className='w-full h-full flex justify-center items-center'>
+            <div className='w-full h-full flex justify-center items-center ml-5'>
             <Image src="/iot-imgs/iot-img.png" alt="Esg Hero Image" width={1000} height={1000} />
             </div>
             <div className='absolute z-50 top-72 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FEFEFF]'></div>

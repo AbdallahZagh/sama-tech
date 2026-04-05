@@ -11,7 +11,7 @@ export default function Iot() {
         <IotSolution/>
         <IotSmartProducts/>
         <IotFixedGasDetection/>
-    <section className="px-6 mt-60">
+    <section className="px-6">
        <CTA/>
     </section>
     </main>

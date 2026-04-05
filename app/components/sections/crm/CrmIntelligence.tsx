@@ -22,7 +22,7 @@ const PROGRESS_BARS = [
 
 export default function CrmIntelligence() {
   return (
-    <section className="relative py-24 px-6 lg:px-12 bg-[#EFF4FF] overflow-hidden">
+    <section className="relative py-20 md:py-32 px-6 lg:px-12 bg-[#EFF4FF] overflow-hidden">
       
       {/* --- FAINT BACKGROUND GRID --- */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.3]">

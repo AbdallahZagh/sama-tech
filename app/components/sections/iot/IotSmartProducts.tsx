@@ -7,7 +7,7 @@ import { PRODUCTS as ALL_PRODUCTS } from '@/app/data/products';
 
 export default function IotSmartProducts() {
   return (
-    <section className="pt-24 bg-[#EFF4FF] overflow-hidden">
+    <section className="py-20 md:py-32 bg-linear-180 from-[#EFF4FF] from-90% via-99% via-[#FEFFFF] to-[#FEFFFF] overflow-hidden">
       
       {/* --- HEADER --- */}
       <div className="mx-auto px-6 lg:px-40 mb-10">

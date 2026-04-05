@@ -73,7 +73,7 @@ const cardEntrance = {
 
 export default function CRMSection() {
   return (
-    <section className="relative w-full pt-24 pb-48 bg-[#EFF4FF] overflow-hidden">
+    <section className="relative w-full py-20 md:py-32 bg-[#EFF4FF] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 flex flex-col items-center">
         
         {/* --- HEADER --- */}

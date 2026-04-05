@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -22,6 +22,7 @@ import {
   ThermometerIcon,
   Droplets,
 } from 'lucide-react';
+import Link from 'next/link';
 
 const MAIN_TABS = [
   { id: 'smart-building', label: 'Smart building', icon: <Building2 size={16} /> },
@@ -141,6 +142,7 @@ type BaseProduct = {
   title: string;
   subtitle: string;
   badge: string;
+  link: string;
   image: string;
   metrics: ProductMetric[];
   sceneImage: string;
@@ -153,7 +155,8 @@ const PRODUCT_FIT_ITEMS: BaseProduct[] = [
     title: 'Sama Power meter',
     subtitle: 'Smart Energy Monitoring & Power Analysis Device',
     badge: 'Live Monitoring',
-    image: '/nav-imgs/power-metter.png',
+    link: '/products/sama-power-meter',
+    image: '/products-imgs/sama-power-meter/img-1.png',
     metrics: [
       {
         icon: <Zap size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
@@ -179,7 +182,8 @@ const PRODUCT_FIT_ITEMS: BaseProduct[] = [
     title: 'Sama-Water meter',
     subtitle: 'Smart Multi-Gas & Indoor Air Quality Monitoring Station',
     badge: 'Live Monitoring',
-    image: '/nav-imgs/water-metter.png',
+    link: '/products/water-flow-meter',
+    image: '/products-imgs/water-flow-meter/img-1.png',
     metrics: [
       {
         icon: <Wind size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
@@ -205,7 +209,8 @@ const PRODUCT_FIT_ITEMS: BaseProduct[] = [
     title: 'Water Leak Detector',
     subtitle: 'Advanced IoT-enabled device for real-time water consumption monitoring and leakage detection.',
     badge: 'Live Monitoring',
-    image: '/nav-imgs/sama-iaq.png',
+    link: '/products/water-leak-detector',
+    image: '/products-imgs/water-leak-detector/img-1.png',
     metrics: [
       {
         icon: <Droplet size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
@@ -227,11 +232,12 @@ const PRODUCT_FIT_ITEMS: BaseProduct[] = [
   },
   {
     id: 'sama-iaq-indoor',
-    label: 'IAQ indoor Air Quality',
-    title: 'IAQ Indoor Air Quality',
+    label: 'Sama-Air Guard Pro',
+    title: 'Sama-Air Guard Pro',
     subtitle: 'Smart Multi-Gas & Indoor Air Quality Monitoring Station',
     badge: 'Live Monitoring',
-    image: '/nav-imgs/sama-iaq.png',
+    link: '/products/sama-air-guard-pro',
+    image: '/products-imgs/sama-air-guard-pro/img-1.png',
     metrics: [
       {
         icon: <Wind size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
@@ -257,7 +263,8 @@ const PRODUCT_FIT_ITEMS: BaseProduct[] = [
     title: 'Sama-AirGuard Pro',
     subtitle: 'Smart Multi-Gas & Indoor Air Quality Monitoring Station',
     badge: 'Live Monitoring',
-    image: '/nav-imgs/water-metter.png',
+    link: '/products/smart-water-level',
+    image: '/products-imgs/smart-water-level/img-1.png',
     metrics: [
       {
         icon: <Wind size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
@@ -277,32 +284,33 @@ const PRODUCT_FIT_ITEMS: BaseProduct[] = [
     ],
     sceneImage: '/iot-imgs/smart-building-img.png',
   },
-  {
-    id: 'real-time-iaq',
-    label: 'Real-time IAQ & environmental monitoring',
-    title: 'Real-time IAQ & environmental monitoring',
-    subtitle: 'Submersible pressure probe for level sensing',
-    badge: 'Live Monitoring',
-    image: '/nav-imgs/power-metter.png',
-    metrics: [
-        {
-          icon: <Droplets size={42} className="bg-[#38BDF8]/10 p-3 rounded-2xl text-[#38BDF8] border border-[#38BDF8]" />,
-          label: 'CO₂',
-          value: '400 - 5000 ppm',
-        },
-      {
-        icon: <ThermometerIcon size={42} className="bg-[#FB7185]/10 p-3 rounded-2xl text-[#FB7185] border border-[#FB7185]" />,
-        label: 'Temp',
-        value: '-40 - 125°C',
-      },
-      {
-        icon: <Database size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
-        label: 'Accuracy',
-        value: '0 - 100% RH',
-      },
-    ],
-    sceneImage: '/iot-imgs/smart-building-img.png',
-  },
+  // {
+  //   id: 'real-time-iaq',
+  //   label: 'Real-time IAQ & environmental monitoring',
+  //   title: 'Real-time IAQ & environmental monitoring',
+  //   subtitle: 'Submersible pressure probe for level sensing',
+  //   badge: 'Live Monitoring',
+  //   link: '/products/real-time-iaq',
+  //   image: '/nav-imgs/power-metter.png',
+  //   metrics: [
+  //       {
+  //         icon: <Droplets size={42} className="bg-[#38BDF8]/10 p-3 rounded-2xl text-[#38BDF8] border border-[#38BDF8]" />,
+  //         label: 'CO₂',
+  //         value: '400 - 5000 ppm',
+  //       },
+  //     {
+  //       icon: <ThermometerIcon size={42} className="bg-[#FB7185]/10 p-3 rounded-2xl text-[#FB7185] border border-[#FB7185]" />,
+  //       label: 'Temp',
+  //       value: '-40 - 125°C',
+  //     },
+  //     {
+  //       icon: <Database size={42} className="bg-[#22D3EE]/10 p-3 rounded-2xl text-[#22D3EE] border border-[#22D3EE]" />,
+  //       label: 'Accuracy',
+  //       value: '0 - 100% RH',
+  //     },
+  //   ],
+  //   sceneImage: '/iot-imgs/smart-building-img.png',
+  // },
 ];
 
 // Per-category scene configuration: scene image + connector lines
@@ -458,6 +466,28 @@ export default function IotSolution() {
   const [activeTab, setActiveTab] = useState('smart-building');
   const [activeProductId, setActiveProductId] = useState<string>(PRODUCT_FIT_ITEMS[0].id);
   const productTabsRef = useRef<HTMLDivElement | null>(null);
+  const productTabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const stepProductFit = (delta: 1 | -1) => {
+    setActiveProductId((prev) => {
+      const i = PRODUCT_FIT_ITEMS.findIndex((p) => p.id === prev);
+      const idx = i >= 0 ? i : 0;
+      const n = PRODUCT_FIT_ITEMS.length;
+      const next = (idx + delta + n) % n;
+      return PRODUCT_FIT_ITEMS[next].id;
+    });
+  };
+
+  // Keep the active tab visible when product changes (arrows or direct tab click)
+  useEffect(() => {
+    const container = productTabsRef.current;
+    const el = productTabButtonRefs.current[activeProductId];
+    if (!container || !el) return;
+
+    // Horizontal-only scroll to avoid jumping the whole page on mount.
+    const targetLeft = el.offsetLeft - (container.clientWidth - el.clientWidth) / 2;
+    container.scrollTo({ left: Math.max(targetLeft, 0), behavior: 'smooth' });
+  }, [activeProductId]);
 
   const currentContent = TAB_CONTENT[activeTab];
   const activeProduct =
@@ -472,7 +502,7 @@ export default function IotSolution() {
   };
 
   return (
-    <section className="bg-linear-180 from-[#FEFEFF] to-25% to-[#EFF4FF] min-h-screen py-16 overflow-hidden font-roboto text-[#0A3645]">
+    <section className="bg-linear-180 from-[#FEFEFF] to-3% to-[#EFF4FF] min-h-screen py-20 md:py-32 overflow-visible font-roboto text-[#0A3645]">
         
         {/* =========================================
             HEADER & MAIN TABS
@@ -490,8 +520,11 @@ export default function IotSolution() {
                 Sustainability Solution
             </h2>
 
-            {/* Main Tabs Container */}
-            <div className="inline-flex flex-wrap justify-center items-center gap-14 bg-white rounded-[16px] shadow-sm p-1.5 mb-10 border border-[#D9D9D9]">
+        </div>
+
+        {/* Main Tabs Container */}
+        <div className="sticky top-28 z-30 mb-10 flex justify-center px-6 lg:px-40">
+            <div className="inline-flex flex-wrap justify-center items-center gap-14 bg-white rounded-[16px] shadow-sm p-1.5 border border-[#D9D9D9]">
                 {MAIN_TABS.map((tab) => (
                     <button
                         key={tab.id}
@@ -643,12 +676,8 @@ export default function IotSolution() {
             {/* Left arrow */}
             <button
               type="button"
-              aria-label="Scroll products left"
-              onClick={() => {
-                if (productTabsRef.current) {
-                  productTabsRef.current.scrollBy({ left: -220, behavior: 'smooth' });
-                }
-              }}
+              aria-label="Previous product"
+              onClick={() => stepProductFit(-1)}
               className="hidden md:flex z-10 w-8 h-8 items-center justify-center rounded-full bg-[#1C9CBD] hover:bg-[#1C9CBD]/75"
             >
               <Play size={16} fill='currentColor' className="-rotate-180 text-white" />
@@ -657,11 +686,14 @@ export default function IotSolution() {
             {/* Tabs row */}
             <div
               ref={productTabsRef}
-              className="flex justify-start gap-6 w-[90%] border-b border-[#60747A] overflow-x-scroll overflow-y-visible px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              className="flex justify-start gap-18 w-[90%] border-b border-[#60747A] overflow-x-scroll overflow-y-visible px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             >
               {PRODUCT_FIT_ITEMS.map((product) => (
                 <button
                   key={product.id}
+                  ref={(el) => {
+                    productTabButtonRefs.current[product.id] = el;
+                  }}
                   onClick={() => setActiveProductId(product.id)}
                   className={`whitespace-nowrap text-base md:text-xl font-semibold pb-2 transition-all relative ${
                     activeProductId === product.id
@@ -680,12 +712,8 @@ export default function IotSolution() {
             {/* Right arrow */}
             <button
               type="button"
-              aria-label="Scroll products right"
-              onClick={() => {
-                if (productTabsRef.current) {
-                  productTabsRef.current.scrollBy({ left: 220, behavior: 'smooth' });
-                }
-              }}
+              aria-label="Next product"
+              onClick={() => stepProductFit(1)}
               className="hidden md:flex z-10 w-8 h-8 items-center justify-center rounded-full bg-[#1C9CBD] hover:bg-[#1C9CBD]/75"
             >
               <Play size={16} fill='currentColor' className="text-white" />
@@ -717,9 +745,9 @@ export default function IotSolution() {
                       <Activity size={18} color="#00C950" />
                       {activeProduct.badge}
                     </div>
-                    <button className="self-start px-8 py-2.5 text-[#2C3E50] border border-[#2C3E50] rounded-lg text-xs hover:bg-[#2C3E50]/10 transition-colors">
+                    <Link href={activeProduct.link} className="self-start px-8 py-2.5 text-[#2C3E50] border border-[#2C3E50] rounded-lg text-xs hover:bg-[#2C3E50]/10 transition-colors">
                       Learn more
-                    </button>
+                    </Link>
                   </div>
                 </div>
 

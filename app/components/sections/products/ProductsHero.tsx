@@ -2,7 +2,7 @@
 
 export default function ProductsHero() {
   return (
-    <section className="relative w-full  font-roboto pt-40 pb-12 overflow-hidden text-[#0A3645]">
+    <section className="relative w-full  font-roboto pt-32 pb-12 overflow-hidden text-[#0A3645]">
       
      {/* --- BACKGROUND DECORATION (LAYER 0) --- */}
       {/* These elements are absolutely positioned and have z-0 to sit behind everything */}

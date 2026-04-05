@@ -4,7 +4,7 @@ import { Lightbulb, Users, ShieldCheck } from 'lucide-react';
 
 export default function CoreValues() {
   return (
-    <section className="relative w-full py-20 px-6 lg:px-48 font-roboto text-[#0A3645] bg-[#EFF4FF]">
+    <section className="relative w-full py-20 md:py-32 px-6 lg:px-48 font-roboto text-[#0A3645] bg-[#EFF4FF]">
       <div className="mx-auto">
         <div className="flex justify-between items-center">
           

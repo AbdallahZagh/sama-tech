@@ -27,7 +27,7 @@ const GOVERNANCE_CARDS = [
 
 export default function CrmGovernance() {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[#EFF4FF] overflow-hidden">
+    <section className="py-20 md:py-32 px-6 lg:px-12 bg-[#EFF4FF] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         
         {/* --- HEADER --- */}

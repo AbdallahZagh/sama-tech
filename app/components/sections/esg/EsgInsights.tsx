@@ -34,7 +34,7 @@ const BULLET_POINTS = [
 
 export default function EsgInsights() {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
+    <section className="py-20 md:py-32 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
       <div className="px-36 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         
         {/* --- LEFT COLUMN: TEXT & BULLETS --- */}

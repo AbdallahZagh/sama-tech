@@ -4,7 +4,7 @@ import { Leaf, Flame, Zap, PieChart, Check } from 'lucide-react';
 
 export default function EsgAbout() {
   return (
-    <section className="pb-24 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
+    <section className="py-20 md:py-32 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         
         {/* --- HEADER --- */}

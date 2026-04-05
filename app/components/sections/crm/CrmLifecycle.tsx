@@ -49,7 +49,7 @@ const LIFECYCLE_STEPS = [
 
 export default function CrmLifecycle() {
   return (
-    <section className="py-24 px-48 bg-[#EFF4FF] overflow-hidden">
+    <section className="py-20 md:py-32 px-48 bg-[#EFF4FF] overflow-hidden">
       <div className=" mx-auto">
         
         {/* --- HEADER --- */}

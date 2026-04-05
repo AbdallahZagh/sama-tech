@@ -28,7 +28,7 @@ const PROCESS_STEPS = [
 
 export default function EsgProcess() {
   return (
-    <section className="relative py-24 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
+    <section className="relative py-20 md:py-32 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
       <div className="max-w-6xl mx-auto">
         
         {/* --- HEADER --- */}

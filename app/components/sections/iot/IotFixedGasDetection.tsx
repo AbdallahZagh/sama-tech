@@ -22,8 +22,8 @@ const APPLICATIONS = [
     badgeColor: 'text-[#1976D2] bg-[#EFF4FF]',
     icon: <HouseHeart className="text-[#1976D2]" size={25} />,
     description: 'Ensures safe O₂ levels in operating rooms and lab environments. Detects anesthetic gas leaks, sterilization agents, and hazardous chemical vapors in pathology and research facilities.',
-    tags: ['O₂ Oxygen', 'CO Carbon Monoxide', 'C₂H₄O Ethylene Oxide', 'H₂O₂', 'Cl₂ Chlorine'],
-    tagsColor: 'text-[#1976D2] bg-[#EFF4FF] border border-[#1976D2]',
+    // tags: ['O₂ Oxygen', 'CO Carbon Monoxide', 'C₂H₄O Ethylene Oxide', 'H₂O₂', 'Cl₂ Chlorine'],
+    // tagsColor: 'text-[#1976D2] bg-[#EFF4FF] border border-[#1976D2]',
   },
   {
     id: 'edu',
@@ -32,8 +32,8 @@ const APPLICATIONS = [
     badgeColor: 'text-[#7B3FA0] bg-[#7B3FA0]/10',
     icon: <GraduationCap className="text-[#7B3FA0]" size={25} />,
     description: 'Protects students and researchers in chemistry and biology labs. Detects solvent vapors, combustible gases from experiments, and toxic byproducts before concentrations reach dangerous levels.',
-    tags: ['C₆H₆ Benzene', 'C₇H₈ Toluene', 'HCl', 'HCN', 'Acetone', 'SO₂'],
-    tagsColor: 'text-[#7B3FA0] bg-[#7B3FA0]/10 border border-[#7B3FA0]',
+    // tags: ['C₆H₆ Benzene', 'C₇H₈ Toluene', 'HCl', 'HCN', 'Acetone', 'SO₂'],
+    // tagsColor: 'text-[#7B3FA0] bg-[#7B3FA0]/10 border border-[#7B3FA0]',
   },
   {
     id: 'petro',
@@ -42,15 +42,15 @@ const APPLICATIONS = [
     badgeColor: 'text-[#C05A0A] bg-[#C05A0A]/10',
     icon: <HardHat className="text-[#C05A0A]" size={25} />,
     description: 'Critical early-warning for refineries, pipelines, and offshore platforms. Detects flammable hydrocarbon leaks, H₂S in crude oil operations, and VOC emissions for regulatory compliance.',
-    tags: ['CH₄ Methane', 'C₄H₁₀ Butane', 'H₂S', 'C₃H₈ Propane', 'LEL %', 'BTX'],
-    tagsColor: 'text-[#C05A0A] bg-[#C05A0A]/10 border border-[#C05A0A]',
+    // tags: ['CH₄ Methane', 'C₄H₁₀ Butane', 'H₂S', 'C₃H₈ Propane', 'LEL %', 'BTX'],
+    // tagsColor: 'text-[#C05A0A] bg-[#C05A0A]/10 border border-[#C05A0A]',
   }
 ];
 
 export default function IotFixedGasDetection() {
   return (
-    <section className="relative w-full min-h-screen bg-[#EFF4FF] pb-7 pt-72 overflow-hidden font-roboto text-[#0A3645]">
-        <div className='w-full h-40 bg-[#FEFFFF] blur-3xl absolute top-20'></div>
+    <section className="relative w-full min-h-screen bg-linear-180 from-[#FEFFFF] from-1% via-10% via-[#EFF4FF] to-[#EFF4FF] py-20 md:py-32 overflow-hidden font-roboto text-[#0A3645]">
+        {/* <div className='w-full h-40 bg-[#FEFFFF] blur-3xl absolute top-0'></div> */}
       
       {/* --- BACKGROUND FAINT GRID --- */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
@@ -78,7 +78,7 @@ export default function IotFixedGasDetection() {
             <div className="relative w-full max-w-sm aspect-square drop-shadow-xl hover:scale-105 transition-transform duration-500">
                {/* Replace this src with your actual yellow gas detector image */}
               <Image 
-                src="/products-imgs/gas-detector/img-2.png" 
+                src="/products-imgs/gas-detector/img-1.png" 
                 alt="Fixed Gas Detector" 
                 fill 
                 className="object-contain"
@@ -144,7 +144,7 @@ export default function IotFixedGasDetection() {
             {APPLICATIONS.map((app) => (
               <div 
                 key={app.id}
-                className="bg-linear-150 from-[#ffffff]/50 to-[#ffffff]  rounded-[24px] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.03)] border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-all"
+                className="bg-linear-150 from-[#ffffff]/50 to-[#ffffff]  rounded-[24px] px-6 pt-4 shadow-[0_4px_20px_rgb(0,0,0,0.03)] border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-all"
               >
                 
                 {/* Top Right Label Badge */}
@@ -168,7 +168,7 @@ export default function IotFixedGasDetection() {
                 </p>
 
                 {/* Tags / Pills at the bottom */}
-                <div className="flex flex-wrap gap-2">
+                {/* <div className="flex flex-wrap gap-2">
                   {app.tags.map((tag, idx) => (
                     <span 
                       key={idx} 
@@ -177,7 +177,7 @@ export default function IotFixedGasDetection() {
                       {tag}
                     </span>
                   ))}
-                </div>
+                </div> */}
 
               </div>
             ))}

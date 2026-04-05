@@ -8,7 +8,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 // Replace these with your actual logo image paths in the public folder
 const SPONSOR_LOGOS = [
-  "/sponsors-imgs/sponsor1.png",
+  "/sponsors-imgs/sponsor0.png",
   "/sponsors-imgs/sponsor2.png",
   "/sponsors-imgs/sponsor3.png",
   "/sponsors-imgs/sponsor4.png",
@@ -41,7 +41,7 @@ export default function Hero() {
   }, []);
 
   // px per second (higher = faster)
-  const speed = 75;
+  const speed = 85;
   const duration = trackWidth > 0 ? trackWidth / speed : 20;
 
   return (
@@ -173,11 +173,11 @@ export default function Hero() {
           3. AUTO-SCROLLING LOGO MARQUEE
       ========================================= */}
       <div 
-        className="absolute bottom-14  w-[75%] mx-auto py-6 pointer-events-none z-30"
+        className="absolute bottom-14  w-[75%] mx-auto pointer-events-none z-30"
         style={{
           // This mask creates the transparent fading edges on the left and right
-          maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)'
+          maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 95%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 95%, transparent 100%)'
         }}
       >
         <div className="overflow-hidden">
@@ -197,29 +197,30 @@ export default function Hero() {
             {/* Track 1 */}
             <div
               data-marquee-track="one"
-              className="flex items-center gap-16 md:gap-24 pr-16 md:pr-24"
+              className="flex items-center pr-16 md:pr-24"
             >
               {logos.map((logo, idx) => (
-                <div key={`a-${idx}`} className="relative w-32 h-10 md:h-12 shrink-0">
+                <div key={`a-${idx}`} className="relative w-fit h-fit shrink-0">
                   <Image
                     src={logo}
                     alt={`Sponsor Logo ${idx}`}
-                    fill
-                    className="object-contain opacity-40 mix-blend-multiply"
+                    width={225}
+                    height={120}
                   />
                 </div>
               ))}
             </div>
 
             {/* Track 2 (duplicate, so there is never a gap) */}
-            <div aria-hidden className="flex items-center gap-16 md:gap-24 pr-16 md:pr-24">
+            <div aria-hidden className="flex items-center pr-16 md:pr-24">
               {logos.map((logo, idx) => (
-                <div key={`b-${idx}`} className="relative w-32 h-10 md:h-12 shrink-0">
+                <div key={`b-${idx}`} className="relative w-fit h-fit shrink-0">
                   <Image
                     src={logo}
                     alt=""
-                    fill
-                    className="object-contain opacity-40 mix-blend-multiply"
+                    width={225}
+                    height={120}
+                    className="object-contain mix-blend-multiply"
                   />
                 </div>
               ))}

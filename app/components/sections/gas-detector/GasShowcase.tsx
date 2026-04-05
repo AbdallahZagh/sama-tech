@@ -150,8 +150,8 @@ export default function GasShowcase({ data }: { data: ShowcaseData }) {
   };
 
   const [activeTab, setActiveTab] = useState(0);
-  // Section 6 accordion: default open Agriculture ("agri")
-  const [activeIndustryId, setActiveIndustryId] = useState<string | null>('agri');
+  // Section 6 accordion: one card is always open (cannot collapse all)
+  const [activeIndustryId, setActiveIndustryId] = useState<string>('agri');
 
   // Helper to get Tailwind color classes based on the theme
   const getThemeStyles = (theme: string) => {
@@ -500,7 +500,7 @@ const activeItemData = data.industryApplications?.items.find((item: any) => item
                             >
                                 <button
                                     type="button"
-                                    onClick={() => setActiveIndustryId((prev) => (prev === item.id ? null : item.id))}
+                                    onClick={() => setActiveIndustryId(item.id)}
                                     className="w-full text-left p-4.5"
                                 >
                                     <div className="flex justify-between items-center group">

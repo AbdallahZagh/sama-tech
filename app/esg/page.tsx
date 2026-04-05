@@ -7,13 +7,13 @@ import CTA from "../components/layout/CTA";
 
 export default function Esg() {
   return (
-    <main className="bg-[#FEFEFF] min-h-screen pb-24">
+    <main className="bg-[#FEFEFF] min-h-screen pb-20">
         <EsgHero/>
     <EsgAbout/>
     <EsgInsights/>
     <EsgProcess/>
     <EsgIndustries/>
-    <section className="px-6 mt-60">
+    <section className="px-6 bg-linear-180 from-[#FEFEFF] from- via-[#EFF4FF] to-[#EFF4FF] ">
        <CTA/>
     </section>
     </main>

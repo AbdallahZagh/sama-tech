@@ -25,7 +25,7 @@ const staggerContainer = {
  
 export default function About() {
   return (
-    <section className="relative w-full py-20 lg:py-28 bg-linear-180 from-[#1C9CBD4D]/10 from-10% to-[#EFF4FF] overflow-hidden">
+    <section className="relative w-full py-20 lg:py-32 bg-linear-180 from-[#1C9CBD4D]/10 from-10% to-[#EFF4FF] overflow-hidden">
       <div className="mx-auto px-52 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
         
         {/* --- LEFT COLUMN: HEADLINE & DESCRIPTION --- */}

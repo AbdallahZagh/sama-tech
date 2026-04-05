@@ -24,7 +24,7 @@ export default function CrmMeetingRooms() {
   ];
 
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto font-roboto w-full">
+    <section className="py-20 md:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto font-roboto w-full">
       
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-16">

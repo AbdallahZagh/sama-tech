@@ -67,17 +67,19 @@ export default function Home() {
         <CRMSection />
       </section>
       
-          <ZoomIntro>
-            <Platforms/>
-          </ZoomIntro>
-
-          <section id="certifications">
-        <Certifications />
+      <section id="platforms">
+        <ZoomIntro>
+          <Platforms/>
+        </ZoomIntro>
       </section>
 
       <section id="contact">
           <Contact />
         </section>
+
+          <section id="certifications">
+        <Certifications />
+      </section>
 
     </div>
   );

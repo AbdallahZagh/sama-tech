@@ -5,14 +5,14 @@ async function getProductData() {
     await new Promise(resolve => setTimeout(resolve, 100));
     
     return {
-        title: "ES10B Fixed Gas Detector",
+        title: "Fixed Gas Detector",
         description: "Professional-grade industrial gas detection for laboratories, oil & gas facilities, and hazardous environments. Reliable multi-gas monitoring with precision you can trust.",
         
         showcase: {
             probe: {
-                title: "ES10B Fixed Gas Detector",
-                description: "The ES10B Fixed Gas Detector is an advanced industrial gas monitoring device designed for continuous detection of combustible gases, toxic gases, and VOC compounds. The device integrates smart sensor technology with modular architecture to ensure high accuracy, reliability, and easy maintenance in critical environments.", 
-                image: "/products-imgs/gas-detector/img-1.png"
+                title: "Fixed Gas Detector",
+                description: "The Fixed Gas Detector is an advanced industrial gas monitoring device designed for continuous detection of combustible gases, toxic gases, and VOC compounds. The device integrates smart sensor technology with modular architecture to ensure high accuracy, reliability, and easy maintenance in critical environments.", 
+                image: "/products-imgs/gas-detector/img-2.png"
             },
             monitoring: {
                 title: "Key Features",

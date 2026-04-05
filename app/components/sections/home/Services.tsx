@@ -165,7 +165,7 @@ export default function Services() {
   };
 
   return (
-    <section className="relative w-full py-24 bg-[#EFF4FF] flex flex-col justify-center overflow-hidden">
+    <section className="relative w-full py-20 md:py-32 bg-[#EFF4FF] flex flex-col justify-center overflow-hidden">
       
       {/* --- BACKGROUND DECORATION (Curved Grid Lines) --- */}
       <div className='absolute top-0 right-0 left-0 px-20 pointer-events-none'>
@@ -262,7 +262,7 @@ export default function Services() {
         {/* === NEW ADDITION: SOLUTION CAROUSEL & DIVIDER === */}
         {/* ========================================================= */}
         
-        <div className="w-full flex flex-col mt-40 gap-10 px-52">
+        <div className="w-full flex flex-col mt-24 gap-10 px-52">
             {/* Header Area */}
             <div className="px-4">
                 <div className="flex items-center gap-2 font-lato text-[#1C9CBD] mb-2">

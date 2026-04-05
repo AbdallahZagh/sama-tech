@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { ChevronDown, ArrowUpRight, Menu, X } from 'lucide-react';
@@ -11,6 +12,8 @@ import { PRODUCTS } from '@/app/data/products';
 type MenuItem = {
   name: string;
   href: string;
+  /** When set, go to home and scroll to this section id (works from any route). */
+  homeScrollSectionId?: string;
   hasDropdown?: boolean;
   featured?: {
     title: string;
@@ -78,13 +81,13 @@ const NAV_ITEMS: MenuItem[] = [
   },
   { 
     name: "Products", 
-    href: "#", 
-    hasDropdown: true,
-    featured: { title: "Our Product Line", description: "Explore our range.", image: "bg-blue-600" },
-    items: [] 
+    href: "/products", 
+    // hasDropdown: true,
+    // featured: { title: "Our Product Line", description: "Explore our range.", image: "bg-blue-600" },
+    // items: [] 
   },
-  { name: "Platform", href: "#platform" },
-  { name: "Blog", href: "#blog" },
+  { name: "Platform", href: "/", homeScrollSectionId: "platforms" },
+  // { name: "Blog", href: "#blog" },
   { name: "About us", href: "/about" },
 ];
 
@@ -99,6 +102,7 @@ const PRODUCT_VERTICALS = [
 const FEATURED_PRODUCTS = PRODUCTS;
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -124,6 +128,15 @@ export default function Navbar() {
     setActiveTab(null);
     setIsMobileMenuOpen(false);
     setMobileExpandedItem(null);
+  };
+
+  const scrollToHomeSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    const navbarOffset = 120;
+    const rect = el.getBoundingClientRect();
+    const targetY = rect.top + window.scrollY - navbarOffset;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
   // Lock body scroll when mobile menu is open
@@ -180,6 +193,16 @@ export default function Navbar() {
                   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                   const centerX = rect.left + rect.width / 2;
                   setIndicatorX(centerX);
+                  if (item.homeScrollSectionId) {
+                    if (pathname === '/') {
+                      e.preventDefault();
+                      scrollToHomeSection(item.homeScrollSectionId);
+                    } else {
+                      sessionStorage.setItem('restoreSectionId', item.homeScrollSectionId);
+                    }
+                    setActiveTab(null);
+                    return;
+                  }
                   if (item.hasDropdown) {
                     setActiveTab(activeTab === item.name ? null : item.name);
                   } else {
@@ -494,7 +517,18 @@ export default function Navbar() {
                 : (
                   <Link
                     href={item.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      if (item.homeScrollSectionId) {
+                        if (pathname === '/') {
+                          e.preventDefault();
+                          scrollToHomeSection(item.homeScrollSectionId);
+                        } else {
+                          sessionStorage.setItem('restoreSectionId', item.homeScrollSectionId);
+                        }
+                      }
+                      setIsMobileMenuOpen(false);
+                      setMobileExpandedItem(null);
+                    }}
                     className="block py-4 text-base font-bold text-[#25426D]"
                   >
                     {item.name}

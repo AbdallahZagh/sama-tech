@@ -27,7 +27,7 @@ const CAPABILITIES = [
 
 export default function CrmAbout() {
   return (
-    <section className="pb-24 pt-28 px-6 lg:px-12 bg-linear-180 from-[#FFFFFF] to-40% to-[#EFF4FF] overflow-hidden">
+    <section className="py-20 md:py-32 px-6 lg:px-12 bg-linear-180 from-[#FEFEFF] to-3% to-[#EFF4FF] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         
         {/* --- HEADER --- */}

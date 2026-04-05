@@ -11,7 +11,7 @@ interface HeaderProps {
 export default function ProductHeader({ title, description, features = [] }: HeaderProps) {
   return (
     // Added pt-32 to push content down below your fixed navbar
-    <section className="relative w-full pt-40 pb-20 overflow-hidden">
+    <section className="relative w-full py-20 md:py-32 overflow-hidden">
       
       {/* Background Grid Pattern */}
       <div className="absolute left-1/2 -translate-x-1/2 inset-0 z-0 pointer-events-none">

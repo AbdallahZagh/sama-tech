@@ -177,7 +177,7 @@ export default function ProductsSection() {
   };
 
   return (
-    <section className="mx-auto -mt-8 relative z-20 font-roboto">
+    <section className="mx-auto pb-20 md:pb-32 -mt-8 relative z-20 font-roboto">
       <div className="rounded-3xl lg:rounded-t-[105px] space-y-10 bg-linear-180 from-white from-1% via-35% via-[#EFF4FF] to-[#EFF4FF] p-6 lg:p-14 min-h-screen">
         
         {/* Top Bar */}

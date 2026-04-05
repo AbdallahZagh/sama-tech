@@ -381,7 +381,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
       </section>
 
       {/* SECTION 2: MONITORING OR MEASUREMENT */}
-      {data.monitoring && <section className="py-20 px-6 md:px-20 lg:px-40">
+      {data.monitoring && <section className="md:py-32 py-20 px-6 md:px-20 lg:px-40">
           <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="flex justify-center items-center text-sm gap-2 text-[#0A3645]">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -407,7 +407,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
       </section>}
 
       {data.measurement && (
-  <section className="py-20 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto font-roboto">
+  <section className="py-20 md:py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto font-roboto">
     
     {/* --- HEADER --- */}
     <div className="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center">
@@ -506,7 +506,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
 
       {/* SECTION 3: RATING (optional) */}
       {data.rating && activeLevel && (
-      <section className="py-20 px-6 md:px-20 lg:px-40">
+      <section className="py-20 md:py-32 px-6 md:px-20 lg:px-40">
           <div className="bg-[#EFF4FF] rounded-[40px] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16">
             <div className="w-full lg:w-1/2">
               <div className="flex items-center text-sm gap-2 text-[#0A3645]">
@@ -539,7 +539,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
       )}
 
       {/* SECTION 4: FUNCTIONALITIES */}
-      <section className="py-20 px-16 max-w-7xl mx-auto">
+      <section className="py-20 md:py-32 px-16 max-w-7xl mx-auto">
           <div className="text-center flex justify-center items-center flex-col mb-16">
           <div className="flex justify-center items-center text-sm gap-2 text-[#0A3645]">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -565,7 +565,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
       </section>
 
       {/* SECTION 5: DASHBOARD */}
-      <section className="relative py-32 px-6 md:px-20 lg:px-40 text-center bg-linear-180 from-[#EFF4FF] to-[#FEFFFF]">
+      <section className="relative md:py-32 py-20 px-6 md:px-20 lg:px-40 text-center bg-linear-180 from-[#EFF4FF] to-[#FEFFFF]">
       <div className="text-center flex justify-center items-center flex-col mb-16">
           <div className="flex justify-center items-center text-sm gap-2 text-[#0A3645]">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -587,12 +587,13 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
       </section>
 
       {/* SECTION 6: SPECS */}
-      <section className="relative py-72 px-6 md:px-20 lg:px-40 bg-linear-180 from-[#FEFFFF] to-[#EFF4FF]">
+      <section className="relative md:py-32 py-20 px-6 md:px-20 lg:px-40 bg-linear-180 from-[#FEFFFF] to-[#EFF4FF]">
       <div className="absolute -left-96 top-1/2 -translate-y-1/2 w-[618px] h-[618px] border border-[#0A3645]/15 rounded-full pointer-events-none" />
             <div className="absolute -left-116 top-1/2 -translate-y-1/2 w-[791px] h-[791px] border border-[#0A3645]/15 rounded-full pointer-events-none" />
             <div className="absolute -left-136 top-1/2 -translate-y-1/2 w-[960px] h-[960px] border border-[#0A3645]/15 rounded-full pointer-events-none" />
           <div className="flex flex-col lg:flex-row gap-10">
-              <div className=" w-full lg:w-1/2">
+              <div className="w-full lg:w-1/2">
+              <div className="sticky top-28">
               <div className="flex items-center text-sm gap-2 text-[#0A3645]">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M13.92 8C13.44 5.16 10.97 3 8 3C4.69 3 2 5.69 2 9C2 11.97 4.16 14.44 7 14.92V21H9V14.91C9 13.93 8.29 13.11 7.33 12.94C6.60634 12.8176 5.93033 12.4984 5.37601 12.0173C4.82169 11.5363 4.41044 10.912 4.18731 10.2128C3.96418 9.5136 3.93777 8.76648 4.11098 8.05327C4.28419 7.34006 4.65033 6.68827 5.1693 6.1693C5.68827 5.65033 6.34006 5.28419 7.05327 5.11098C7.76648 4.93777 8.5136 4.96418 9.21279 5.18731C9.91199 5.41044 10.5363 5.82169 11.0173 6.37601C11.4984 6.93033 11.8176 7.60634 11.94 8.33C12.11 9.29 12.93 10 13.91 10H18.17L16.58 11.59L18 13L22 9L18 5L16.59 6.41L18.17 8H13.92Z" fill="#1C9CBD"/>
@@ -602,6 +603,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
                   <h2 className="text-3xl md:text-4xl font-bold font-lato bg-linear-90 from-[#0A3645] to-80% to-[#1986AB] text-transparent bg-clip-text mb-4 mt-1.5">{data.specs.title}</h2>
                   <p className="text-[#50717D]">Detailed technical specifications ensuring industrial-grade performance and reliability.</p>
                   <div className='w-[90%] h-1 bg-gradient-to-r from-[#1986AB] to-[#EFF4FF] rounded-full my-2'></div>
+                  </div>
                   </div>
               <div className="w-full lg:w-1/2">
                   <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#D9D9D9]">
@@ -617,7 +619,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
       </section>
 
       {/* SECTION 7: WHY CHOOSE */}
-      <section className="py-24 px-6 md:px-20 lg:px-40 bg-[#EFF4FF]">
+      <section className="py-20 md:py-32 px-6 md:px-20 lg:px-40 bg-[#EFF4FF]">
           <div className="text-center flex justify-center items-center flex-col mb-16">
           <div className="flex justify-center items-center text-sm gap-2 text-[#0A3645]">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -641,7 +643,7 @@ const activeLevel = data.rating ? getActiveLevel(data.rating.score, data.rating.
               ))}
           </div>
       </section>
-      <section className="py-24 px-6">
+      <section className="px-6">
       <CTA/>
       </section>
 

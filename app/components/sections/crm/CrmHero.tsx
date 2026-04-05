@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 export const CrmHero = () => {
   return (
-    <section className="relative w-full px-56 font-roboto pt-40 pb-12 overflow-hidden bg-linear-180 from-[#EFF4FF] to-77% to-[#FFFFFF]">
+    <section className="relative w-full px-56 font-roboto pt-32 overflow-hidden bg-linear-180 from-[#EFF4FF] from- via-[#FEFEFF] to-[#FEFEFF]">
       
      {/* --- BACKGROUND DECORATION (LAYER 0) --- */}
       {/* These elements are absolutely positioned and have z-0 to sit behind everything */}
@@ -57,7 +57,7 @@ export const CrmHero = () => {
 AI-assisted centralized platform managing meetings, bookings, transportation, suppliers, and compliance with full lifecycle control.</p>
              <button className='bg-[#196E8B] hover:bg-[#196E8B]/80 transition-all duration-200 text-white px-8 py-3 rounded-[10px] font-bold'>Get Started</button>
         <div className='relative w-full h-[600px] mt-5 rounded-2xl'>
-            <div className='w-full h-full flex justify-center items-center'>
+            <div className='w-full h-full flex justify-center items-center ml-5'>
             <Image src="/crm-imgs/crm-img-1.png" alt="Esg Hero Image" width={1000} height={1000} />
             </div>
             <div className='absolute z-50 top-60 -left-10 h-80 w-[120%] inset-0 bg-linear-180 from-[#FEFFFF]/0 to-50% to-[#FFFFFF]'></div>

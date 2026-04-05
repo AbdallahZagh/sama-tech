@@ -30,7 +30,7 @@ const FOOTER_LINKS = {
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#EFF4FF] text-[#0A3645] pt-32 pb-10 overflow-hidden z-0">
+    <footer className="relative bg-[#EFF4FF] text-[#0A3645] pt-32 pb-10 overflow-hidden z-0 -mt-20">
       <div className='absolute top-1 w-full h-5 bg-linear-to-r from-[#2F3EAF] to-35% to-[#A2D0FF] rounded-t-full z-0'>
         <div className='w-full h-5 absolute top-1 bg-linear-180 from-[#bbd9f9] to-95% to-[#bedbf9] rounded-t-full'></div>
         <div className='w-full h-64 mt-5 bg-linear-to-b from-[#bbd9f9] from-0% via-transparent via-15% to-transparent'></div>

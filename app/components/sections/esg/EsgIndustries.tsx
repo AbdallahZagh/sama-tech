@@ -1,18 +1,18 @@
 'use client';
 
-import { Activity, Building2, GraduationCap, Sprout, HeartPulse } from 'lucide-react';
+import { Activity, Building2, GraduationCap, Sprout, HeartPulse, Settings } from 'lucide-react';
 
 const INDUSTRIES = [
   { name: "Smart Building", icon: <Building2 size={28} /> },
   { name: "Education", icon: <GraduationCap size={28} /> },
   { name: "Agriculture", icon: <Sprout size={28} /> },
   { name: "Healthcare", icon: <HeartPulse size={28} /> },
-  { name: "Others", icon: <Building2 size={28} /> },
+  { name: "Others", icon: <Settings size={28} /> },
 ];
 
 export default function EsgIndustries() {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
+    <section className="py-20 md:py-32 px-6 lg:px-12 bg-[#FEFEFF] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         
         {/* --- HEADER --- */}

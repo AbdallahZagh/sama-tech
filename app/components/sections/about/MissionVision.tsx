@@ -4,7 +4,7 @@ import { Eye } from 'lucide-react';
 
 export default function MissionVision() {
   return (
-    <section className="relative w-full pb-16 px-6 lg:px-12 bg-[#EFF4FF]">
+    <section className="relative w-full pb-32 px-6 lg:px-12 bg-[#EFF4FF]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-5">
           

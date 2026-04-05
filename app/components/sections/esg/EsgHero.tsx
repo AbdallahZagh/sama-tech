@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export const EsgHero = () => {
   return (
-    <section className="relative w-full  font-roboto pt-40 pb-12 overflow-hidden text-[#0A3645] bg-linear-180 from-[#F5F5F5] to-[#FEFEFF]">
+    <section className="relative w-full  font-roboto pt-32 pb-12 overflow-hidden text-[#0A3645] bg-linear-180 from-[#F5F5F5] from- via-[#FEFEFF] to-[#FEFEFF]">
       
      {/* --- BACKGROUND DECORATION (LAYER 0) --- */}
       {/* These elements are absolutely positioned and have z-0 to sit behind everything */}

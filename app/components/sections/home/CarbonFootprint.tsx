@@ -47,7 +47,7 @@ const staggerContainer = {
 
 export default function CarbonFootprint() {
   return (
-    <section className="relative w-full py-24 bg-[#EFF4FF] overflow-hidden">
+    <section className="relative w-full py-20 md:py-32 bg-[#EFF4FF] overflow-hidden">
       <div className="mx-auto px-52 flex flex-col items-center">
         
         {/* --- HEADER --- */}

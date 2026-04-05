@@ -5,7 +5,7 @@ import Link from 'next/link'
 const CTA = () => {
   return (
 
-    <div className="relative w-full font-roboto rounded-[36px] bg-linear-180 from-[#FFFFFF] to-[#EEF3FE] overflow-hidden shadow-sm border border-slate-100 p-8 lg:p-24 flex flex-col lg:flex-row items-center lg:items-end justify-between gap-8">
+    <div className="relative z-50 w-full font-roboto rounded-[36px] bg-linear-180 from-[#FFFFFF] to-[#EEF3FE] overflow-hidden shadow-sm border border-slate-100 p-8 lg:p-24 flex flex-col lg:flex-row items-center lg:items-end justify-between gap-8">
             
     {/* Background Grid Pattern (Optional subtle decoration) */}
 <Image src="/about-imgs/why-us-cta.png" alt="Why Us" width={1000} height={1000} className='w-full absolute left-0 -bottom-60 opacity-25' />

@@ -5,10 +5,10 @@ import { motion } from 'framer-motion';
 
 export default function Contact() {
   return (
-    <section className="relative w-full py-24 overflow-hidden" id="contact">
+    <section className="relative w-full py-20 md:py-32 " id="contact">
       
       {/* Dark Gradient Background */}
-      <div className="absolute inset-0 bg-[#EFF4FF] z-0" />
+      <div className="absolute inset-0 h-240 bg-gradient-to-b from-[#020816] from-40% via-[#020816]/50 via-65% to-[#EFF4FF] z-0" />
 
       <div className="relative z-10 mx-auto px-6 lg:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
@@ -17,17 +17,17 @@ export default function Contact() {
           <div className="flex flex-col font-roboto text-[#0A3645] pt-4">
             {/* Tag */}
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#0A3645]" />
-              <span className="text-sm font-medium tracking-wide">Contact Us</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-white" />
+              <span className="text-sm font-medium tracking-wide text-white">Contact Us</span>
             </div>
 
             {/* Headline */}
-            <h2 className="text-4xl lg:text-5xl pb-1 font-lato font-bold mb-6 bg-gradient-to-r from-[#0A3645] to-[#1986AB] text-transparent bg-clip-text">
+            <h2 className="text-4xl lg:text-5xl pb-1 font-lato font-bold mb-6 bg-gradient-to-r from-[#90C8F5] to-[#1986AB] text-transparent bg-clip-text">
               Let’s talk about your IOT project
             </h2>
             
             {/* Description */}
-            <p className="text-[#4F707D] text-sm lg:text-base mb-12 max-w-2xl opacity-80 leading-relaxed">
+            <p className="text-[#C5D2DC] text-sm lg:text-base mb-12 max-w-2xl opacity-80 leading-relaxed">
               Tell us about your project. We&apos;ll share what&apos;s possible, map out the best approach, and help you get from concept to working product.
             </p>
 
@@ -35,27 +35,27 @@ export default function Contact() {
             <div className="flex flex-col gap-8 text-[#0A3645]">
               
               {/* Email */}
-              <a href="mailto:info@sama-tech.ae" className="w-fit flex items-center gap-5 transition-colors group">
-                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
+              <a href="mailto:info@sama-tech.ae" className="w-fit flex items-center gap-3 transition-colors group">
+                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] transition-all">
                    <Mail size={20} />
                 </div>
-                <span className="leading-[111%]">info@sama-tech.ae</span>
+                <span className="leading-[111%] text-[#C5D2DC]">info@sama-tech.ae</span>
               </a>
 
               {/* Phone */}
-              <a href="tel:+971554696736" className="w-fit flex items-center gap-5 transition-colors group">
-                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
+              <a href="tel:+971554696736" className="w-fit flex items-center gap-3 transition-colors group">
+                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] transition-all">
                    <Phone size={20}  />
                 </div>
-                <span className="leading-[111%]">+971 55 469 6736</span>
+                <span className="leading-[111%] text-[#C5D2DC]">+971 55 469 6736</span>
               </a>
 
               {/* Address */}
-              <div className="w-fit flex items-center gap-5 transition-colors group cursor-default">
-                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] bg-white/10 backdrop-blur-sm group-hover:bg-white/20 transition-all">
+              <div className="w-fit flex items-center gap-3 transition-colors group cursor-default">
+                <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-[#1C9CBD] transition-all">
                    <MapPin size={20} />
                 </div>
-                <span className="leading-[111%]">
+                <span className="leading-[111%] text-[#C5D2DC] ">
                   United Arab Emirates Dubai
                 </span>
               </div>
@@ -65,13 +65,13 @@ export default function Contact() {
 
 
           {/* --- RIGHT COLUMN: FORM --- */}
-          <div className="w-full font-roboto text-[#0A3645]">
+          <div className="w-full font-roboto text-[#C5D2DC]">
             <form className="flex flex-col gap-6">
               
               {/* Row 1: First Name & Company Size */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="firstName" className="font-bold leading-[150%] text-[#0A3645]">First Name</label>
+                    <label htmlFor="firstName" className="font-bold leading-[150%] text-[#C5D2DC]">First Name</label>
                   <input 
                     type="text" 
                     id="firstName" 
@@ -80,7 +80,7 @@ export default function Contact() {
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="companySize" className="font-bold leading-[150%] text-[#0A3645]">Company Size</label>
+                  <label htmlFor="companySize" className="font-bold leading-[150%] text-[#C5D2DC]">Company Size</label>
                   <input 
                     type="text" 
                     id="companySize" 
@@ -93,7 +93,7 @@ export default function Contact() {
               {/* Row 2: Work Email & Company */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="font-bold leading-[150%] text-[#0A3645]">Work email</label>
+                  <label htmlFor="email" className="font-bold leading-[150%] text-[#C5D2DC]">Work email</label>
                   <input 
                     type="email" 
                     id="email" 
@@ -102,7 +102,7 @@ export default function Contact() {
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="company" className="font-bold leading-[150%] text-[#0A3645]">Company</label>
+                  <label htmlFor="company" className="font-bold leading-[150%] text-[#C5D2DC]">Company</label>
                   <input 
                     type="text" 
                     id="company" 
@@ -114,7 +114,7 @@ export default function Contact() {
 
               {/* Message */}
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="font-bold leading-[150%] text-[#0A3645]">Tell us about your project</label>
+                <label htmlFor="message" className="font-bold leading-[150%] text-[#C5D2DC]">Tell us about your project</label>
                 <textarea 
                   id="message" 
                   rows={6}
